@@ -31,7 +31,6 @@ import { SITE, APP_STORE } from "../config";
 
 const socials: { name: string; handle: string; href: string; icon: IconName; cat: Category }[] = [
   { name: "Instagram", handle: "@coveysocial", href: SITE.social.instagram, icon: "instagram", cat: "fashion" },
-  { name: "X", handle: "@coveysocial", href: SITE.social.x, icon: "x", cat: "food" },
   { name: "LinkedIn", handle: "Covey Platforms", href: SITE.social.linkedin, icon: "linkedin", cat: "professional" },
 ];
 
@@ -40,7 +39,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 <BaseLayout
   title="Links"
-  description="Get Covey on iPhone or the web, and follow Covey on Instagram, X and LinkedIn."
+  description="Get Covey on iPhone or the web, and follow Covey on Instagram and LinkedIn."
 >
   <div class="links-page meadow">
     <MeadowGround fadeBottom="var(--page-bg)" />
@@ -48,7 +47,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       <section class="hero" data-links-hero aria-labelledby="links-title">
         <div class="intro">
           <h1 id="links-title" class="t-title intro-title">
-            come do it <span class="quinn-word">together.</span>
+            do it <span class="quinn-word">together.</span>
           </h1>
           <p class="intro-lede">{SITE.tagline}</p>
         </div>
@@ -143,20 +142,28 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     const peek = stage?.querySelector<HTMLElement>("[data-peek]");
     if (!stage || !peek || stage.dataset.bound) return;
     stage.dataset.bound = "true";
-    let busy = false;
+    // Busy until the wink is over: a cursor already resting where Quinn rises
+    // fires pointerenter during the pop-up, and that blink would pre-empt it.
+    let busy = true;
     const shut = (cls: "is-wink" | "is-blink", hold: number) => {
-      if (busy || reducedMotion()) return;
-      busy = true;
       peek.classList.add(cls);
       window.setTimeout(() => {
         peek.classList.remove(cls);
-        window.setTimeout(() => (busy = false), 250);
+        window.setTimeout(() => (busy = false), 300);
       }, hold);
     };
+    const blink = () => {
+      if (busy || reducedMotion()) return;
+      busy = true;
+      shut("is-blink", 140);
+    };
     // The pop-up lands at ~1.15s (0.35s delay + 0.8s rise).
-    window.setTimeout(() => shut("is-wink", 320), 1300);
-    stage.addEventListener("pointerenter", () => shut("is-blink", 140));
-    stage.addEventListener("focusin", () => shut("is-blink", 140));
+    window.setTimeout(() => {
+      if (reducedMotion()) busy = false;
+      else shut("is-wink", 560);
+    }, 1300);
+    stage.addEventListener("pointerenter", blink);
+    stage.addEventListener("focusin", blink);
   }
   initPeek();
   document.addEventListener("astro:page-load", initPeek);
@@ -250,7 +257,14 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     width: var(--qw);
     margin-left: calc(var(--qw) / -2);
     aspect-ratio: 640 / 1165;
-    transition: translate 0.4s var(--ease-out);
+    transform-origin: 50% 80%;
+    transition:
+      translate 0.4s var(--ease-out),
+      rotate 0.3s var(--ease-out);
+  }
+  /* A wink comes with a little tilt toward the winking eye. */
+  .peek.is-wink {
+    rotate: 6deg;
   }
   .peek img {
     position: absolute;

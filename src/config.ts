@@ -53,12 +53,11 @@ export const SITE = {
     admin: "admin@coveyapp.co",
   },
 
-  // Instagram and X are @coveysocial, TikTok is @covey.hq, and LinkedIn is
-  // the company page. All four are listed on /links.
+  // Instagram is @coveysocial, TikTok is @covey.hq, and LinkedIn is the
+  // company page. /links lists Instagram and LinkedIn. There is no X account.
   social: {
     instagram: "https://www.instagram.com/coveysocial/",
     tiktok: "https://www.tiktok.com/@covey.hq",
-    x: "https://x.com/coveysocial",
     linkedin: "https://www.linkedin.com/company/covey-platforms/",
   },
 } as const;
