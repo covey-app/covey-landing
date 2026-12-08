@@ -192,11 +192,19 @@ test.describe("public claims match the 1.0 build (App Store audit F-14)", () => 
     }
   });
 
-  test("the App Store listing is named but not claimed live while appStoreUrl is null", async ({ page }) => {
+  test("the App Store listing is named and claimed live", async ({ page }) => {
     await page.goto("/support");
     const text = await page.locator("main").innerText();
     expect(text).toContain("Covey: Do It Together");
-    expect(text).toContain("coming soon to the App Store");
+    expect(text).toContain("is on the App Store");
+    expect(text).not.toContain("coming soon to the App Store");
+  });
+
+  test("/links shows Apple's badge linking to the live listing", async ({ page }) => {
+    await page.goto("/links");
+    const badge = page.locator("a.store-badge");
+    await expect(badge).toHaveAttribute("href", "https://apps.apple.com/us/app/covey-do-it-together/id6841183057");
+    await expect(page.locator("main")).not.toContainText("Coming soon to");
   });
 
   test("/deletion names the in-app path and the photo window", async ({ page }) => {

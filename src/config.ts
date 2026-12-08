@@ -29,12 +29,11 @@ export const SITE = {
   browseUrl: "https://go.coveyapp.co/explore",
 
   // The iPhone app is public (no invite gate) and listed on the App Store as
-  // `appStoreName`. Leave `appStoreUrl` null until Apple approves the build and
-  // the listing is live: while it is null every page says the app is "coming
-  // soon to the App Store" and claims nothing else. Setting it switches that
-  // copy (see APP_STORE below) to a live "Download on the App Store" link.
+  // `appStoreName`; the listing went live 2026-12-08. Setting `appStoreUrl` to
+  // null puts every page back to "coming soon to the App Store" (see
+  // APP_STORE below), e.g. if the listing is ever pulled.
   appStoreName: "Covey: Do It Together",
-  appStoreUrl: null as string | null,
+  appStoreUrl: "https://apps.apple.com/us/app/covey-do-it-together/id6841183057" as string | null,
 
   city: "San Francisco, CA",
   // Legal name and postal address. CAN-SPAM requires the address in every
