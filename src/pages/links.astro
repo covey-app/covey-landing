@@ -3,14 +3,18 @@
  * /links — the link-in-bio page for our social profiles: get the app, use it
  * on the web, and every Covey account in one place.
  *
- * Built from the app's own vocabulary: Quinn, the category quails, and
- * category colors and stop orbs
- * (ActivityCategoryPalette / CategoryStopBead).
+ * The whole page sits on Meadow (styles/meadow.css): the lawn runs up under
+ * the frosted header, a sunlit lift keeps the title legible in light mode,
+ * and every card is clear liquid glass. The social links are one column of
+ * full-width glass rows, each with its stop orb.
  *
- * Quinn laughs over the top of the Get Covey card (the /waitlist peek). His
- * blink is the blink frame's eyes only, laid over the laugh frame, so the
- * beak stays open: he blinks once after he pops up and again when you reach
- * for the card. No idle loop; no-JS and reduced motion get the still laugh.
+ * Quinn peeks over the top of the Get Covey card with his everyday face
+ * (the `content` frame). The glass card would show the rest of him through
+ * it, so the peek is clipped at the card's top edge. Once he's up he winks:
+ * the blink frame's right eye only, laid over the content frame (the two
+ * match pixel for pixel apart from the eyes). Reaching for the card makes
+ * him blink both eyes. No idle loop; no-JS and reduced motion get the still
+ * face.
  *
  * App Store: Apple's official badge (public/brand/app-store/, from
  * tools.applemediaservices.com, unmodified) appears only once
@@ -19,14 +23,14 @@
  * the same slot says "coming soon" and points at the waitlist.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
+import MeadowGround from "../components/MeadowGround.astro";
 import Icon from "../components/Icon.astro";
 import type { IconName } from "../lib/icons";
-import { birdSrc, type Category } from "../lib/categories";
+import type { Category } from "../lib/categories";
 import { SITE, APP_STORE } from "../config";
 
 const socials: { name: string; handle: string; href: string; icon: IconName; cat: Category }[] = [
   { name: "Instagram", handle: "@coveysocial", href: SITE.social.instagram, icon: "instagram", cat: "fashion" },
-  { name: "TikTok", handle: "@covey.hq", href: SITE.social.tiktok, icon: "tiktok", cat: "nightlife" },
   { name: "X", handle: "@coveysocial", href: SITE.social.x, icon: "x", cat: "food" },
   { name: "LinkedIn", handle: "Covey Platforms", href: SITE.social.linkedin, icon: "linkedin", cat: "professional" },
 ];
@@ -36,72 +40,68 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 <BaseLayout
   title="Links"
-  description="Get Covey on iPhone or the web, and follow Covey on Instagram, TikTok, X and LinkedIn."
+  description="Get Covey on iPhone or the web, and follow Covey on Instagram, X and LinkedIn."
 >
-  <div class="links">
-    <section class="hero" data-links-hero aria-labelledby="links-title">
-      <div class="intro">
-        <h1 id="links-title" class="t-title intro-title">
-          come do it <span class="quinn-word">together.</span>
-        </h1>
-        <p class="intro-lede">{SITE.tagline}</p>
-      </div>
-    </section>
-
-    <div class="get-stage" data-get-stage data-reveal style="--d:1">
-      <div class="peek" data-peek aria-hidden="true">
-        <img src="/brand/quinn/face-pink-laugh-320.webp" srcset="/brand/quinn/face-pink-laugh-320.webp 320w, /brand/quinn/face-pink-laugh-640.webp 640w" sizes="8rem" width="640" height="1165" alt="" fetchpriority="high" decoding="async" draggable="false" />
-        <img class="peek-blink" src="/brand/quinn/face-pink-blink-320.webp" srcset="/brand/quinn/face-pink-blink-320.webp 320w, /brand/quinn/face-pink-blink-640.webp 640w" sizes="8rem" width="640" height="1165" alt="" decoding="async" draggable="false" />
-      </div>
-      <section class="get card-pinned" aria-labelledby="get-covey">
-        <h2 id="get-covey" class="kicker no-rule mb-4">Get Covey</h2>
-
-        {
-          APP_STORE.live ? (
-            <a href={APP_STORE.url!} class="store-badge" target="_blank" rel="noreferrer">
-              <img class="badge-light" src="/brand/app-store/download-on-the-app-store-black.svg" width="180" height="60" alt={`Download ${APP_STORE.name} on the App Store`} />
-              <img class="badge-dark" src="/brand/app-store/download-on-the-app-store-white.svg" width="180" height="60" alt="" />
-              <span class="sr-only"> (opens in a new tab)</span>
-            </a>
-          ) : (
-            <a href={SITE.waitlistPath} class="store-soon">
-              <Icon name="smartphone" size={26} stroke={1.75} />
-              <span class="store-soon-text">
-                <span class="store-soon-small">Coming soon to</span>
-                <span class="store-soon-big">the App Store</span>
-              </span>
-            </a>
-          )
-        }
-        <p class="get-caption">
-          {APP_STORE.live ? "Covey for iPhone. Free, 18+." : "The iPhone app is on its way. Tap to join the waitlist."}
-        </p>
-
-        <div class="or" aria-hidden="true"><span>or</span></div>
-
-        <a href={SITE.appUrl} class="cta web-cta">
-          <Icon name="globe" size={18} />
-          Use Covey on the web
-          <span class="cta-arrow" set:html={arrow + arrow} />
-        </a>
+  <div class="links-page meadow">
+    <MeadowGround fadeBottom="var(--page-bg)" />
+    <div class="links">
+      <section class="hero" data-links-hero aria-labelledby="links-title">
+        <div class="intro">
+          <h1 id="links-title" class="t-title intro-title">
+            come do it <span class="quinn-word">together.</span>
+          </h1>
+          <p class="intro-lede">{SITE.tagline}</p>
+        </div>
       </section>
-    </div>
 
-    <section class="follow" aria-labelledby="follow-title">
-      <h2 id="follow-title" class="sr-only">Follow Covey</h2>
-      <ul class="social-grid">
-        {
-          socials.map((s, i) => {
-            const art = birdSrc(s.cat);
-            return (
-              <li data-reveal style={`--d:${3 + i}`}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  class="social"
-                  style={`--c:var(--cat-${s.cat});--soft:var(--cat-${s.cat}-soft);--cink:var(--cat-${s.cat}-ink)`}
-                >
+      <div class="get-stage" data-get-stage data-reveal style="--d:1">
+        <div class="peek-window" aria-hidden="true">
+          <div class="peek" data-peek>
+            <img src="/brand/quinn/face-pink-content-320.webp" srcset="/brand/quinn/face-pink-content-320.webp 320w, /brand/quinn/face-pink-content-640.webp 640w" sizes="8.75rem" width="640" height="1165" alt="" fetchpriority="high" decoding="async" draggable="false" />
+            <img class="peek-blink" src="/brand/quinn/face-pink-blink-320.webp" srcset="/brand/quinn/face-pink-blink-320.webp 320w, /brand/quinn/face-pink-blink-640.webp 640w" sizes="8.75rem" width="640" height="1165" alt="" decoding="async" draggable="false" />
+          </div>
+        </div>
+        <section class="get liquid-glass" aria-labelledby="get-covey">
+          <h2 id="get-covey" class="kicker no-rule mb-4">Get Covey</h2>
+
+          {
+            APP_STORE.live ? (
+              <a href={APP_STORE.url!} class="store-badge" target="_blank" rel="noreferrer">
+                <img class="badge-light" src="/brand/app-store/download-on-the-app-store-black.svg" width="180" height="60" alt={`Download ${APP_STORE.name} on the App Store`} />
+                <img class="badge-dark" src="/brand/app-store/download-on-the-app-store-white.svg" width="180" height="60" alt="" />
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              <a href={SITE.waitlistPath} class="store-soon">
+                <Icon name="smartphone" size={26} stroke={1.75} />
+                <span class="store-soon-text">
+                  <span class="store-soon-small">Coming soon to</span>
+                  <span class="store-soon-big">the App Store</span>
+                </span>
+              </a>
+            )
+          }
+          <p class="get-caption">
+            {APP_STORE.live ? "Covey for iPhone. Free, 18+." : "The iPhone app is on its way. Tap to join the waitlist."}
+          </p>
+
+          <div class="or" aria-hidden="true"><span>or</span></div>
+
+          <a href={SITE.appUrl} class="cta web-cta">
+            <Icon name="globe" size={18} />
+            Use Covey on the web
+            <span class="cta-arrow" set:html={arrow + arrow} />
+          </a>
+        </section>
+      </div>
+
+      <section class="follow" aria-labelledby="follow-title">
+        <h2 id="follow-title" class="sr-only">Follow Covey</h2>
+        <ul class="social-list">
+          {
+            socials.map((s, i) => (
+              <li data-reveal style={`--d:${2 + i}`}>
+                <a href={s.href} target="_blank" rel="noreferrer" class="social liquid-glass" style={`--c:var(--cat-${s.cat})`}>
                   <span class="orb social-orb">
                     <Icon name={s.icon} size={20} />
                   </span>
@@ -109,15 +109,17 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
                     <span class="social-name">{s.name}</span>
                     <span class="social-handle">{s.handle}</span>
                   </span>
-                  <img class="social-bird" src={art.src} srcset={art.srcset} alt="" width="240" height="300" loading="lazy" decoding="async" draggable="false" />
+                  <span class="social-go" aria-hidden="true">
+                    <Icon name="external-link" size={18} />
+                  </span>
                   <span class="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
-            );
-          })
-        }
-      </ul>
-    </section>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
   </div>
 </BaseLayout>
 
@@ -135,37 +137,53 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 <script>
   import { reducedMotion } from "../lib/quinn";
 
-  // Quinn blinks once he's up, then whenever someone reaches for the card.
+  // Quinn winks once he's up, then blinks whenever someone reaches for the card.
   function initPeek() {
     const stage = document.querySelector<HTMLElement>("[data-get-stage]");
     const peek = stage?.querySelector<HTMLElement>("[data-peek]");
     if (!stage || !peek || stage.dataset.bound) return;
     stage.dataset.bound = "true";
     let busy = false;
-    const blink = () => {
+    const shut = (cls: "is-wink" | "is-blink", hold: number) => {
       if (busy || reducedMotion()) return;
       busy = true;
-      peek.classList.add("is-blink");
+      peek.classList.add(cls);
       window.setTimeout(() => {
-        peek.classList.remove("is-blink");
+        peek.classList.remove(cls);
         window.setTimeout(() => (busy = false), 250);
-      }, 140);
+      }, hold);
     };
-    window.setTimeout(blink, 1500);
-    stage.addEventListener("pointerenter", blink);
-    stage.addEventListener("focusin", blink);
+    // The pop-up lands at ~1.15s (0.35s delay + 0.8s rise).
+    window.setTimeout(() => shut("is-wink", 320), 1300);
+    stage.addEventListener("pointerenter", () => shut("is-blink", 140));
+    stage.addEventListener("focusin", () => shut("is-blink", 140));
   }
   initPeek();
   document.addEventListener("astro:page-load", initPeek);
 </script>
 
 <style>
+  /* The lawn runs up under the sticky, frosted header (as on the home hero)
+     and dissolves into the page ground before the footer. */
+  .links-page {
+    --header-h: calc(4rem + env(safe-area-inset-top, 0px));
+    margin-top: calc(var(--header-h) * -1);
+    padding-top: var(--header-h);
+    overflow-x: clip;
+    /* Light mode: the lawn's own sunlit green behind the title and lede. */
+    --lift: linear-gradient(
+      180deg,
+      rgb(var(--meadow-sun) / 0.55) 0,
+      rgb(var(--meadow-sun) / 0.8) 5rem,
+      rgb(var(--meadow-sun) / 0.7) 12rem,
+      rgb(var(--meadow-sun) / 0) 28rem
+    );
+  }
   .links {
     width: 100%;
     max-width: 36rem;
     margin-inline: auto;
-    padding: clamp(1rem, 4vw, 2.5rem) var(--space-md) var(--space-huge);
-    overflow-x: clip;
+    padding: clamp(1.5rem, 5vw, 3rem) var(--space-md) clamp(7rem, 14vw, 10rem);
   }
 
   /* ---------------- Hero ---------------- */
@@ -206,16 +224,27 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
   /* ---------------- Get Covey ---------------- */
   /* Quinn's bust is 1.82× as tall as it is wide. Above the card shows the
-     plume, face and laughing beak (the top ~58%); the rest sits behind it. */
+     plume, face and beak (the top ~60%); the window clips the rest, which
+     would otherwise show through the glass. */
   .get-stage {
     --qw: clamp(7rem, 28vw, 8.75rem);
     position: relative;
     margin-top: var(--space-xl);
     padding-top: calc(var(--qw) * 1.1);
   }
-  .peek {
+  .peek-window {
     position: absolute;
     z-index: 1;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--qw) * 1.1 + 1px);
+    /* Clip the bottom only, so the hover lift never trims his plume. */
+    clip-path: inset(-50% -10% 0 -10%);
+    pointer-events: none;
+  }
+  .peek {
+    position: absolute;
     top: 0;
     left: 50%;
     width: var(--qw);
@@ -229,13 +258,17 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     width: 100%;
     height: 100%;
   }
-  /* The blink frame matches the laugh frame pixel for pixel apart from eyes
-     and beak; show only its two eye bands so the open laugh stays put. */
+  /* The blink frame matches the content frame pixel for pixel apart from
+     the eyes: show its two eye bands for a blink, the right one for a wink. */
   .peek-blink {
     clip-path: polygon(5% 42%, 5% 53%, 25% 53%, 25% 42%, 75% 42%, 75% 53%, 95% 53%, 95% 42%);
     opacity: 0;
   }
   .peek.is-blink .peek-blink {
+    opacity: 1;
+  }
+  .peek.is-wink .peek-blink {
+    clip-path: polygon(75% 42%, 75% 53%, 95% 53%, 95% 42%);
     opacity: 1;
   }
   @media (pointer: fine) {
@@ -258,11 +291,13 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     position: relative;
     z-index: 2;
     padding: var(--space-card-lg) var(--space-card-md);
+    border-radius: var(--rad-sheet);
     text-align: center;
   }
   .get .kicker {
     justify-content: center;
     display: flex;
+    color: var(--ink);
   }
   .store-badge {
     display: inline-block;
@@ -327,7 +362,8 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   }
   .get-caption {
     margin-top: var(--space-sm);
-    color: var(--ink-muted);
+    /* Full ink: glass over the lawn is too busy a ground for muted ink. */
+    color: var(--ink);
     font-size: 0.875rem;
   }
   .or {
@@ -335,7 +371,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     align-items: center;
     gap: var(--space-sm);
     margin: var(--space-xl) 0;
-    color: var(--ink-muted);
+    color: var(--ink);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.14em;
@@ -346,7 +382,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     content: "";
     flex: 1;
     height: 0.7px;
-    background: var(--edge);
+    background: color-mix(in oklab, var(--ink) 25%, transparent);
   }
   .web-cta {
     white-space: normal;
@@ -354,37 +390,27 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
   /* ---------------- Follow ---------------- */
   .follow {
-    margin-top: var(--space-xxl);
+    margin-top: var(--space-xl);
   }
-  .social-grid {
+  .social-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: var(--space-sm);
   }
-  .social-grid li {
-    display: flex;
-  }
   .social {
-    flex: 1;
-    position: relative;
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    min-height: 84px;
-    padding: var(--space-md) 4.25rem var(--space-md) var(--space-md);
+    min-height: 72px;
+    padding: var(--space-sm) var(--space-md);
     border-radius: var(--rad-large);
-    background: var(--soft);
-    border: 1px solid color-mix(in oklab, var(--c) 30%, transparent);
     color: var(--ink);
-    overflow: hidden;
-    isolation: isolate;
     transition:
       transform 0.35s var(--ease-out),
-      box-shadow 0.3s ease,
-      border-color 0.3s ease;
+      box-shadow 0.3s ease;
   }
   .social-orb {
     --orb: 44px;
@@ -395,6 +421,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     height: 22px;
   }
   .social-text {
+    flex: 1;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -408,48 +435,39 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   .social-handle {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    color: var(--cink);
+    color: var(--ink);
+    opacity: 0.85;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .social-bird {
-    position: absolute;
-    right: -0.25rem;
-    bottom: -2rem;
-    width: 4rem;
-    height: auto;
-    z-index: -1;
-    rotate: -4deg;
-    transition:
-      translate 0.4s var(--ease-out),
-      rotate 0.4s var(--ease-out);
+  .social-go {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    color: var(--ink);
+    transition: translate 0.35s var(--ease-out);
   }
   @media (pointer: fine) {
     .social:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-pinned);
-      border-color: color-mix(in oklab, var(--c) 60%, transparent);
-    }
-    .social:hover .social-bird {
-      translate: 0 -0.6rem;
-      rotate: 4deg;
+      transform: translateY(-2px);
+      box-shadow: var(--glass-rim-hover);
     }
     .social:hover .social-orb {
       rotate: -10deg;
+    }
+    .social:hover .social-go {
+      translate: 2px -2px;
     }
   }
   .social:active {
     transform: scale(0.98);
   }
-  .social:focus-visible .social-bird {
-    translate: 0 -0.6rem;
-  }
 
   @media (prefers-reduced-motion: reduce) {
     .social,
-    .social-bird,
     .social-orb,
+    .social-go,
     .store-soon,
     .store-badge,
     .peek {
@@ -465,8 +483,9 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     .store-badge:hover {
       transform: none;
     }
-    .social:hover .social-bird,
-    .social:focus-visible .social-bird {
+    .social:hover .social-orb,
+    .social:hover .social-go {
+      rotate: none;
       translate: none;
     }
   }
