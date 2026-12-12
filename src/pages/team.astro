@@ -1,57 +1,59 @@
 ---
 /*
- * /team — the two people behind Covey and how they got here. Lives in the
- * About room (same clay ground), and /about links here.
+ * /team — Covey's founders: who they are, what each leads, the mission, and
+ * what they believe and are working toward. Lives in the About room (same
+ * clay ground), and /about links here.
  *
  * Story facts come from the owner (2026-12-12). The photographs are real,
  * taken of the founders, unlike the mood photos in src/lib/photos.ts.
  * Captions never say who stands where; the names sit beside the photos.
+ * The two founder stories are one paragraph each and kept the same length.
+ *
+ * Owner rule: say each thing once. No subtitle, timeline or summary that
+ * restates another section (the stories carry the dates, the cards carry
+ * the titles, and no belief or goal echoes the mission).
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { SITE, APP_STORE, CITY_SHORT } from "../config";
+import { SITE, CITY_SHORT } from "../config";
 
 const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
-
-const stats = [
-  { n: "4 yrs", d: "friends before we were cofounders" },
-  { n: "60+", d: "dinners Jonathan hosted before Covey" },
-  { n: "200+", d: "people brought together at them" },
-];
 
 const founders = [
   {
     name: "Jonathan Wu",
-    role: "Cofounder",
-    owns: ["Product vision", "Design", "iOS development", "Branding", "Growth", "Fundraising", "Business operations"],
+    title: "CEO",
+    story:
+      "Community was hard to find at UC Davis, and harder in San Francisco. Then Jonathan organized a hike through an Instagram group, and four of the people who came became friends for much of that summer. Hikes turned into dinners, over 60 of them, with more than 200 people. The lesson stuck: meeting people was never the hard part. Meeting them again was. In May 2026, Jonathan started building Covey to fix that.",
+    leads: ["Product vision", "Design", "iOS development", "Branding", "Growth", "Business operations"],
   },
   {
     name: "John Sesteaga",
-    role: "Cofounder",
-    owns: ["Backend infrastructure", "Security", "Web development", "System architecture", "Machine learning"],
+    title: "CTO",
+    story:
+      "Freshman year at Berkeley started without a clear sense of belonging. It came eventually, through the track team, shared meals, cooking together, and the small routines that kept the same people in the same places. Those became lasting friendships, and John wants Covey to give everyone that kind of group. John joined in June 2026 to help build the technical side, and by September the two were building Covey as cofounders.",
+    leads: ["Backend infrastructure", "Security", "Web development", "System architecture", "Machine learning"],
   },
 ];
 
-const timeline = [
-  { when: "2022", what: "We meet through close mutual friends." },
-  { when: "May 2026", what: "Jonathan starts building Covey." },
-  { when: "June 2026", what: "John joins to help build the technical side." },
-  { when: "Sept 2026", what: "John becomes a cofounder." },
-  ...(APP_STORE.live ? [{ when: "Dec 2026", what: `Covey goes live on the App Store, starting in ${CITY_SHORT}.` }] : []),
+const beliefs = [
+  { t: "friendship is a side effect.", d: "Neither of us found friends by looking for them. They came from doing things we cared about." },
+  { t: "small is the point.", d: "A handful of people, so everyone talks and nobody is a face in a crowd." },
+];
+
+const goals = [
+  { t: "make anyone a host.", d: "Getting people together shouldn't depend on one tireless organizer. Anyone should be able to start a small plan." },
+  { t: `get ${CITY_SHORT.toLowerCase()} right first.`, d: "We're starting where we live, and getting it right here before anywhere else." },
 ];
 ---
 
 <BaseLayout
   title="Team"
-  description="Covey is built by Jonathan Wu and John Sesteaga, two friends who found their people through shared, recurring plans and want that to be easy for everyone."
+  description="Covey is built by Jonathan Wu (CEO) and John Sesteaga (CTO), to make the second hangout the easy one."
   page="about"
 >
   <section class="tm-hero wrap">
-    <p class="kicker">The team</p>
-    <h1 class="t-mega tm-title">friends first,<br />cofounders second.</h1>
-    <p class="tm-lead">
-      Covey is built by Jonathan Wu and John Sesteaga. We met through close mutual friends in 2022 and
-      were friends for years before we built anything together.
-    </p>
+    <p class="kicker">The founders</p>
+    <h1 class="t-mega tm-title">two founders,<br />one mission.</h1>
     <figure class="tm-photo tm-photo-hero">
       <img
         src="/brand/team/stairs-1280.webp"
@@ -64,96 +66,20 @@ const timeline = [
         decoding="async"
       />
     </figure>
-    <ul class="tm-stats" aria-label="By the numbers">
-      {
-        stats.map((s, i) => (
-          <li data-reveal style={`--d:${i}`}>
-            <span class="tm-stat-n">{s.n}</span>
-            <span class="tm-stat-d">{s.d}</span>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 
-  <section class="tm-stories wrap" aria-labelledby="stories-title">
-    <p class="kicker">How we got here</p>
-    <h2 id="stories-title" class="t-title tm-h2">two paths,<br />same lesson.</h2>
-    <div class="tm-story-grid">
-      <article class="tm-story" data-reveal>
-        <p class="tm-story-who">Jonathan's side</p>
-        <h3 class="tm-story-title">a hike that turned into a summer.</h3>
-        <p>
-          Finding real community was hard at UC Davis, and harder after the move to San Francisco. Then
-          Jonathan organized a hike through an Instagram group. Four of the people who showed up became
-          the friends Jonathan spent most of that summer with.
-        </p>
-        <p>
-          That hike turned into dinners, more hikes, and small get-togethers: over 60 dinners and more
-          than 200 people. Somewhere in there the real problem came into focus. Meeting people was never
-          the hard part. Meeting the same people again, often enough for a friendship to take hold, was.
-          In May 2026, Jonathan started building Covey to fix that.
-        </p>
-      </article>
-      <article class="tm-story" data-reveal style="--d:1">
-        <p class="tm-story-who">John's side</p>
-        <h3 class="tm-story-title">belonging, found at berkeley.</h3>
-        <p>
-          John came at it from a different direction. Freshman year at Berkeley started without a clear
-          sense of where to belong. It came eventually, through the track team, shared meals, cooking
-          together, and the other things that kept the same people in the same places. Those turned into
-          lasting friendships.
-        </p>
-        <p>
-          John joined Covey to help other people find what Berkeley gave: a group that keeps showing up
-          for each other.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section class="tm-thread" aria-labelledby="thread-title">
-    <div class="wrap tm-thread-inner">
-      <p class="kicker">The common thread</p>
-      <h2 id="thread-title" class="t-display tm-thread-title">we didn't find friends<br />by looking for them.</h2>
-      <p class="tm-thread-text">
-        We found them in shared things that kept happening: a team, a table, a trail. Friendship came
-        from showing up again, not from setting out to meet someone. Covey is our attempt to make those
-        recurring, shared experiences easy for anyone to find.
-      </p>
-      <a href="/about" class="arrow-link tm-thread-link">What we believe <Fragment set:html={arrow} /></a>
-    </div>
-  </section>
-
-  <section class="tm-roles wrap" aria-labelledby="roles-title">
-    <div class="tm-roles-head">
-      <p class="kicker">Who does what</p>
-      <h2 id="roles-title" class="t-title tm-h2">two halves<br />of one app.</h2>
-      <p class="tm-roles-text">
-        John came on in June 2026 to help with the technical build and became a cofounder that September.
-        Our jobs fit together without much overlap.
-      </p>
-    </div>
-    <figure class="tm-photo tm-photo-roles">
-      <img
-        src="/brand/team/laptop-1280.webp"
-        srcset="/brand/team/laptop-640.webp 640w, /brand/team/laptop-1280.webp 1280w"
-        sizes="(min-width: 900px) 50vw, calc(100vw - 2 * var(--gutter))"
-        width="1280"
-        height="852"
-        alt="Jonathan and John on orange lounge chairs, one pointing at something on a laptop screen."
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
+  <section class="tm-founders-sec wrap" aria-labelledby="founders-title">
+    <h2 id="founders-title" class="sr-only">Founders</h2>
     <ul class="tm-founders">
       {
         founders.map((f, i) => (
           <li class="tm-card" data-reveal style={`--d:${i}`}>
             <h3 class="tm-card-name">{f.name}</h3>
-            <p class="tm-card-role">{f.role}</p>
-            <ul class="tm-owns" aria-label={`${f.name} works on`}>
-              {f.owns.map((o) => <li>{o}</li>)}
+            <p class="tm-card-title">{f.title}</p>
+            <p class="tm-card-story">{f.story}</p>
+            <p class="tm-leads-label">Leads</p>
+            <ul class="tm-leads" aria-label={`${f.name} leads`}>
+              {f.leads.map((o) => <li>{o}</li>)}
             </ul>
           </li>
         ))
@@ -161,7 +87,19 @@ const timeline = [
     </ul>
   </section>
 
-  <section class="tm-time wrap" aria-labelledby="time-title">
+  <section class="tm-mission" aria-labelledby="mission-title">
+    <div class="wrap tm-mission-inner">
+      <p class="kicker">Our mission</p>
+      <h2 id="mission-title" class="t-display tm-mission-title">make the second<br />hangout the easy one.</h2>
+      <p class="tm-mission-text">
+        The people you click with on one plan become a Covey, a standing group with recurring plans, so
+        seeing them again takes no chasing.
+      </p>
+      <a href="/about" class="arrow-link tm-mission-link">How Covey works <Fragment set:html={arrow} /></a>
+    </div>
+  </section>
+
+  <section class="tm-bg wrap" aria-label="Beliefs and goals">
     <figure class="tm-photo tm-photo-tall">
       <img
         src="/brand/team/pergola-640.webp"
@@ -174,19 +112,33 @@ const timeline = [
         decoding="async"
       />
     </figure>
-    <div>
-      <p class="kicker">Timeline</p>
-      <h2 id="time-title" class="t-title tm-h2">so far.</h2>
-      <ol class="tm-timeline">
-        {
-          timeline.map((t, i) => (
-            <li data-reveal style={`--d:${i}`}>
-              <span class="tm-when">{t.when}</span>
-              <span class="tm-what">{t.what}</span>
-            </li>
-          ))
-        }
-      </ol>
+    <div class="tm-bg-cols">
+      <div>
+        <h2 class="kicker">What we believe</h2>
+        <ul class="tm-list">
+          {
+            beliefs.map((b, i) => (
+              <li data-reveal style={`--d:${i}`}>
+                <h3 class="tm-list-t">{b.t}</h3>
+                <p class="tm-list-d">{b.d}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="kicker">What we're working toward</h2>
+        <ul class="tm-list">
+          {
+            goals.map((g, i) => (
+              <li data-reveal style={`--d:${i}`}>
+                <h3 class="tm-list-t">{g.t}</h3>
+                <p class="tm-list-d">{g.d}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -204,18 +156,12 @@ const timeline = [
 
 <style>
   .tm-hero {
-    padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem);
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
   }
   .tm-title {
     color: var(--ink);
     font-size: clamp(2.6rem, 9vw, 8.5rem);
-    margin-block: 1rem 2rem;
-  }
-  .tm-lead {
-    max-width: 42rem;
-    font-size: clamp(1.2rem, 2.2vw, 1.75rem);
-    line-height: 1.35;
-    color: var(--ink);
+    margin-top: 1rem;
   }
 
   .tm-photo {
@@ -238,31 +184,10 @@ const timeline = [
   .tm-photo-hero img {
     object-position: 50% 45%;
   }
-
-  .tm-stats {
-    list-style: none;
-    margin: clamp(2rem, 4vw, 3rem) 0 0;
-    padding: 0;
-    display: grid;
-    gap: 1.5rem;
-  }
-  .tm-stats li {
-    display: grid;
-    gap: 0.35rem;
-    padding-top: 1rem;
-    border-top: 0.7px solid var(--edge);
-  }
-  .tm-stat-n {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: 1;
-    letter-spacing: -0.06em;
-    color: var(--accent-ink);
-  }
-  .tm-stat-d {
-    color: var(--ink-muted);
-    line-height: 1.5;
+  .tm-photo-tall {
+    aspect-ratio: 2 / 3;
+    max-height: 80svh;
+    max-width: 30rem;
   }
 
   .tm-h2 {
@@ -270,85 +195,8 @@ const timeline = [
     margin-block: 0.75rem 2rem;
   }
 
-  .tm-stories {
-    padding-block: clamp(4rem, 8vw, 6rem);
-    border-top: 0.7px solid var(--edge);
-  }
-  .tm-story-grid {
-    display: grid;
-    gap: 1.25rem;
-  }
-  .tm-story {
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    border-radius: 1.25rem;
-    background: var(--paper-elevated);
-    border: 0.7px solid var(--edge);
-  }
-  .tm-story-who {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--accent-ink);
-  }
-  .tm-story-title {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-    line-height: 1.15;
-    letter-spacing: -0.04em;
-    color: var(--ink);
-    margin-block: 0.5rem 1rem;
-  }
-  .tm-story p:not(.tm-story-who) {
-    color: var(--ink-muted);
-    line-height: 1.65;
-    max-width: 36rem;
-  }
-  .tm-story p + p {
-    margin-top: 1rem;
-  }
-
-  .tm-thread {
-    background: #4a2a1a;
-    color: #f6ece3;
-  }
-  :global(.dark) .tm-thread {
-    background: #2a1810;
-  }
-  .tm-thread-inner {
-    display: grid;
-    gap: 1.25rem;
-    justify-items: start;
-    padding-block: clamp(4rem, 9vw, 7rem);
-  }
-  .tm-thread .kicker {
-    color: #f2c4a5;
-  }
-  .tm-thread-title {
-    color: #f6ece3;
-  }
-  .tm-thread-text {
-    max-width: 40rem;
-    font-size: var(--fs-lede);
-    line-height: 1.6;
-    color: #e3d3c6;
-  }
-  .tm-thread-link {
-    color: #f6ece3;
-  }
-
-  .tm-roles {
-    display: grid;
-    gap: 2rem;
-    padding-block: clamp(4rem, 8vw, 6rem);
-  }
-  .tm-roles-text {
-    max-width: 32rem;
-    color: var(--ink-muted);
-    line-height: 1.6;
-  }
-  .tm-photo-roles {
-    aspect-ratio: 3 / 2;
+  .tm-founders-sec {
+    padding-block: 0 clamp(4rem, 8vw, 6rem);
   }
   .tm-founders {
     list-style: none;
@@ -358,7 +206,9 @@ const timeline = [
     gap: 1.25rem;
   }
   .tm-card {
-    padding: clamp(1.5rem, 3vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
     border-radius: 1.25rem;
     background: var(--paper-elevated);
     border: 0.7px solid var(--edge);
@@ -366,25 +216,39 @@ const timeline = [
   .tm-card-name {
     font-family: var(--font-mono);
     font-weight: 600;
-    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-size: clamp(1.6rem, 2.8vw, 2.25rem);
     letter-spacing: -0.04em;
     color: var(--ink);
   }
-  .tm-card-role {
+  .tm-card-title {
     margin-top: 0.25rem;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
+    font-weight: 500;
     color: var(--accent-ink);
   }
-  .tm-owns {
+  .tm-card-story {
+    margin-block: 1.25rem 1.5rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+  .tm-leads-label {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .tm-leads {
     list-style: none;
-    margin: 1.25rem 0 0;
+    margin: 0.75rem 0 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
-  .tm-owns li {
+  .tm-leads li {
     padding: 0.35rem 0.8rem;
     border-radius: 999px;
     border: 0.7px solid var(--edge);
@@ -393,43 +257,72 @@ const timeline = [
     font-size: 0.875rem;
   }
 
-  .tm-time {
+  .tm-mission {
+    background: #4a2a1a;
+    color: #f6ece3;
+  }
+  :global(.dark) .tm-mission {
+    background: #2a1810;
+  }
+  .tm-mission-inner {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+  .tm-mission .kicker {
+    color: #f2c4a5;
+  }
+  .tm-mission-title {
+    color: #f6ece3;
+  }
+  .tm-mission-text {
+    max-width: 40rem;
+    font-size: var(--fs-lede);
+    line-height: 1.6;
+    color: #e3d3c6;
+  }
+  .tm-mission-link {
+    color: #f6ece3;
+  }
+
+  .tm-bg {
+    display: grid;
+    gap: 3rem;
+    padding-block: clamp(4rem, 8vw, 6rem);
+  }
+  .tm-bg-cols {
     display: grid;
     gap: 2.5rem;
-    padding-block: clamp(4rem, 8vw, 6rem);
-    border-top: 0.7px solid var(--edge);
-    align-items: center;
   }
-  .tm-photo-tall {
-    aspect-ratio: 2 / 3;
-    max-height: 80svh;
-    max-width: 30rem;
+  .tm-bg .kicker {
+    color: var(--accent-ink);
   }
-  .tm-timeline {
+  .tm-list {
     list-style: none;
-    margin: 0;
+    margin: 1rem 0 0;
     padding: 0;
     display: grid;
   }
-  .tm-timeline li {
-    display: grid;
-    gap: 0.25rem;
-    padding-block: 1rem;
+  .tm-list li {
+    padding-block: 1.25rem;
     border-bottom: 0.7px solid var(--edge);
   }
-  .tm-timeline li:last-child {
+  .tm-list li:last-child {
     border-bottom: 0;
   }
-  .tm-when {
+  .tm-list-t {
     font-family: var(--font-mono);
     font-weight: 600;
-    font-size: 0.875rem;
-    color: var(--accent-ink);
-  }
-  .tm-what {
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    letter-spacing: -0.04em;
     color: var(--ink);
-    font-size: 1.0625rem;
-    line-height: 1.5;
+  }
+  .tm-list-d {
+    margin-top: 0.4rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    max-width: 32rem;
   }
 
   .tm-cta {
@@ -446,31 +339,17 @@ const timeline = [
     text-underline-offset: 0.2em;
   }
 
-  @media (min-width: 700px) {
-    .tm-stats {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2rem;
-    }
-  }
   @media (min-width: 900px) {
     .tm-photo-hero {
       aspect-ratio: 2 / 1;
     }
-    .tm-story-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .tm-roles {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: center;
-      column-gap: 4rem;
-    }
     .tm-founders {
-      grid-column: 1 / -1;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .tm-time {
+    .tm-bg {
       grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 4rem;
+      column-gap: 4rem;
+      align-items: center;
     }
   }
 </style>
