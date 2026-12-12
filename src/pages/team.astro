@@ -437,6 +437,35 @@ const lawnPoppies = [
       aspect-ratio: 21 / 10;
     }
   }
+  /* Taller desktops: type grows with the screen so the columns stay full. */
+  @media (min-width: 1200px) and (min-height: 821px) {
+    .tm-story-text {
+      font-size: clamp(1.0625rem, 0.35rem + 1.2vh, 1.375rem);
+      line-height: 1.7;
+    }
+    .tm-story-title {
+      font-size: clamp(1.5rem, 0.6rem + 1.4vh, 2rem);
+    }
+    .tm-story-who,
+    .tm-founder-role {
+      font-size: clamp(0.8125rem, 0.4rem + 0.6vh, 1rem);
+    }
+    .tm-lesson {
+      font-size: clamp(1.6rem, 0.5rem + 1.9vh, 2.25rem);
+      padding-top: clamp(1.5rem, 2.5vh, 2.25rem);
+    }
+    .tm-founder-name {
+      font-size: clamp(2.125rem, 0.5rem + 2.6vh, 3.25rem);
+    }
+    .tm-owns {
+      gap: 0.6rem;
+      margin-top: clamp(1rem, 1.8vh, 1.5rem);
+    }
+    .tm-owns li {
+      font-size: clamp(0.9375rem, 0.4rem + 0.75vh, 1.125rem);
+      padding: 0.45em 1em;
+    }
+  }
   /* Short or narrow desktops: tighter story type so the split fits. */
   @media (min-width: 900px) and (max-width: 1199px), (min-width: 900px) and (max-height: 820px) {
     .tm-story-text {
@@ -464,6 +493,27 @@ const lawnPoppies = [
     }
     .tm-split-photo {
       min-height: 0;
+    }
+    /* The text column is as tall as the photo. Its spare height goes
+       evenly above and below the stories, never into one hole... */
+    .tm-stories {
+      margin-block: auto;
+    }
+    .tm-lesson {
+      margin-top: 0;
+    }
+    /* ...and the founder rows split it into two equal bands. */
+    .tm-founders {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-top: 0;
+    }
+    .tm-founder {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .tm-lawn-grid {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
