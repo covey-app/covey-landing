@@ -27,3 +27,7 @@ Thumbs.db
 # The template is documentation, not a secret — it must survive the .env* rule
 # above, which is broad enough to swallow it.
 !.env.example
+
+# Local output from Claude sessions (ad renders, reels, drafts): over a GB,
+# with files past GitHub's 100MB limit. Never commit it.
+Claude outputs/
