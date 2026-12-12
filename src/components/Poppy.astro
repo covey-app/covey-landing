@@ -1,0 +1,56 @@
+---
+/*
+ * The California poppy: Covey's mark for team accounts in the app, ported
+ * from iOS `PoppyEmblem` (Core/DesignSystem/Components/SpecialEmblems.swift)
+ * and covey-web `components/ui/Emblems.tsx`. Four fan petals on a radial
+ * core → mid → tip gradient, with short creases cut along the diagonals as
+ * holes (a mask), so it reads on paper, on the lawn and in dark mode alike.
+ * Colours are iOS `CoveyColor.poppy*` and are the same in both schemes.
+ *
+ * Decorative by default; pass `label` when it means something (a founder's
+ * "Covey team" mark).
+ */
+interface Props {
+  size?: number | string;
+  label?: string;
+  class?: string;
+  style?: string;
+}
+const { size = 24, label, class: cls, style } = Astro.props;
+
+const PETAL =
+  "M0 0 L-0.30 -0.32 C-0.50 -0.40 -0.60 -0.55 -0.55 -0.72 C-0.50 -0.93 -0.25 -1.02 0 -0.95 " +
+  "C0.25 -1.02 0.50 -0.93 0.55 -0.72 C0.60 -0.55 0.50 -0.40 0.30 -0.32 Z";
+const id = `poppy-${Math.random().toString(36).slice(2, 9)}`;
+const creases = [0, 1, 2, 3].map((i) => {
+  const a = (i * Math.PI) / 2 + Math.PI / 4;
+  return { x1: Math.cos(a) * 0.05, y1: Math.sin(a) * 0.05, x2: Math.cos(a) * 0.3, y2: Math.sin(a) * 0.3 };
+});
+const dim = typeof size === "number" ? `${size}px` : size;
+---
+
+<svg
+  class:list={["poppy", cls]}
+  viewBox="-1 -1 2 2"
+  width={dim}
+  height={dim}
+  style={style}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+>
+  <defs>
+    <radialGradient id={`${id}-fill`} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F63000"></stop>
+      <stop offset="0.45" stop-color="#FF8406"></stop>
+      <stop offset="1" stop-color="#FEC403"></stop>
+    </radialGradient>
+    <mask id={`${id}-cut`} maskUnits="userSpaceOnUse" x="-1" y="-1" width="2" height="2">
+      <rect x="-1" y="-1" width="2" height="2" fill="white"></rect>
+      {creases.map((c) => <line {...c} stroke="black" stroke-width="0.04" stroke-linecap="round" />)}
+    </mask>
+  </defs>
+  <g mask={`url(#${id}-cut)`} fill={`url(#${id}-fill)`}>
+    {[0, 90, 180, 270].map((deg) => <path d={PETAL} transform={`rotate(${deg})`} />)}
+  </g>
+</svg>
