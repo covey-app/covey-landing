@@ -11,6 +11,7 @@ const settle = (page: Page) =>
 const ROUTES = [
   "/",
   "/about",
+  "/team",
   "/contact",
   "/links",
   "/testimonials",

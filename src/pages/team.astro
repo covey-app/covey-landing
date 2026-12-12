@@ -1,0 +1,476 @@
+---
+/*
+ * /team — the two people behind Covey and how they got here. Lives in the
+ * About room (same clay ground), and /about links here.
+ *
+ * Story facts come from the owner (2026-12-12). The photographs are real,
+ * taken of the founders, unlike the mood photos in src/lib/photos.ts.
+ * Captions never say who stands where; the names sit beside the photos.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE, APP_STORE, CITY_SHORT } from "../config";
+
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+
+const stats = [
+  { n: "4 yrs", d: "friends before we were cofounders" },
+  { n: "60+", d: "dinners Jonathan hosted before Covey" },
+  { n: "200+", d: "people brought together at them" },
+];
+
+const founders = [
+  {
+    name: "Jonathan Wu",
+    role: "Cofounder",
+    owns: ["Product vision", "Design", "iOS development", "Branding", "Growth", "Fundraising", "Business operations"],
+  },
+  {
+    name: "John Sesteaga",
+    role: "Cofounder",
+    owns: ["Backend infrastructure", "Security", "Web development", "System architecture", "Machine learning"],
+  },
+];
+
+const timeline = [
+  { when: "2022", what: "We meet through close mutual friends." },
+  { when: "May 2026", what: "Jonathan starts building Covey." },
+  { when: "June 2026", what: "John joins to help build the technical side." },
+  { when: "Sept 2026", what: "John becomes a cofounder." },
+  ...(APP_STORE.live ? [{ when: "Dec 2026", what: `Covey goes live on the App Store, starting in ${CITY_SHORT}.` }] : []),
+];
+---
+
+<BaseLayout
+  title="Team"
+  description="Covey is built by Jonathan Wu and John Sesteaga, two friends who found their people through shared, recurring plans and want that to be easy for everyone."
+  page="about"
+>
+  <section class="tm-hero wrap">
+    <p class="kicker">The team</p>
+    <h1 class="t-mega tm-title">friends first,<br />cofounders second.</h1>
+    <p class="tm-lead">
+      Covey is built by Jonathan Wu and John Sesteaga. We met through close mutual friends in 2022 and
+      were friends for years before we built anything together.
+    </p>
+    <figure class="tm-photo tm-photo-hero">
+      <img
+        src="/brand/team/stairs-1280.webp"
+        srcset="/brand/team/stairs-640.webp 640w, /brand/team/stairs-1280.webp 1280w, /brand/team/stairs-1920.webp 1920w"
+        sizes="(min-width: 1440px) 82rem, calc(100vw - 2 * var(--gutter))"
+        width="1920"
+        height="1278"
+        alt="Jonathan and John smiling as they walk up a stone staircase from a sunny courtyard."
+        fetchpriority="high"
+        decoding="async"
+      />
+    </figure>
+    <ul class="tm-stats" aria-label="By the numbers">
+      {
+        stats.map((s, i) => (
+          <li data-reveal style={`--d:${i}`}>
+            <span class="tm-stat-n">{s.n}</span>
+            <span class="tm-stat-d">{s.d}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="tm-stories wrap" aria-labelledby="stories-title">
+    <p class="kicker">How we got here</p>
+    <h2 id="stories-title" class="t-title tm-h2">two paths,<br />same lesson.</h2>
+    <div class="tm-story-grid">
+      <article class="tm-story" data-reveal>
+        <p class="tm-story-who">Jonathan's side</p>
+        <h3 class="tm-story-title">a hike that turned into a summer.</h3>
+        <p>
+          Finding real community was hard at UC Davis, and harder after the move to San Francisco. Then
+          Jonathan organized a hike through an Instagram group. Four of the people who showed up became
+          the friends Jonathan spent most of that summer with.
+        </p>
+        <p>
+          That hike turned into dinners, more hikes, and small get-togethers: over 60 dinners and more
+          than 200 people. Somewhere in there the real problem came into focus. Meeting people was never
+          the hard part. Meeting the same people again, often enough for a friendship to take hold, was.
+          In May 2026, Jonathan started building Covey to fix that.
+        </p>
+      </article>
+      <article class="tm-story" data-reveal style="--d:1">
+        <p class="tm-story-who">John's side</p>
+        <h3 class="tm-story-title">belonging, found at berkeley.</h3>
+        <p>
+          John came at it from a different direction. Freshman year at Berkeley started without a clear
+          sense of where to belong. It came eventually, through the track team, shared meals, cooking
+          together, and the other things that kept the same people in the same places. Those turned into
+          lasting friendships.
+        </p>
+        <p>
+          John joined Covey to help other people find what Berkeley gave: a group that keeps showing up
+          for each other.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="tm-thread" aria-labelledby="thread-title">
+    <div class="wrap tm-thread-inner">
+      <p class="kicker">The common thread</p>
+      <h2 id="thread-title" class="t-display tm-thread-title">we didn't find friends<br />by looking for them.</h2>
+      <p class="tm-thread-text">
+        We found them in shared things that kept happening: a team, a table, a trail. Friendship came
+        from showing up again, not from setting out to meet someone. Covey is our attempt to make those
+        recurring, shared experiences easy for anyone to find.
+      </p>
+      <a href="/about" class="arrow-link tm-thread-link">What we believe <Fragment set:html={arrow} /></a>
+    </div>
+  </section>
+
+  <section class="tm-roles wrap" aria-labelledby="roles-title">
+    <div class="tm-roles-head">
+      <p class="kicker">Who does what</p>
+      <h2 id="roles-title" class="t-title tm-h2">two halves<br />of one app.</h2>
+      <p class="tm-roles-text">
+        John came on in June 2026 to help with the technical build and became a cofounder that September.
+        Our jobs fit together without much overlap.
+      </p>
+    </div>
+    <figure class="tm-photo tm-photo-roles">
+      <img
+        src="/brand/team/laptop-1280.webp"
+        srcset="/brand/team/laptop-640.webp 640w, /brand/team/laptop-1280.webp 1280w"
+        sizes="(min-width: 900px) 50vw, calc(100vw - 2 * var(--gutter))"
+        width="1280"
+        height="852"
+        alt="Jonathan and John on orange lounge chairs, one pointing at something on a laptop screen."
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+    <ul class="tm-founders">
+      {
+        founders.map((f, i) => (
+          <li class="tm-card" data-reveal style={`--d:${i}`}>
+            <h3 class="tm-card-name">{f.name}</h3>
+            <p class="tm-card-role">{f.role}</p>
+            <ul class="tm-owns" aria-label={`${f.name} works on`}>
+              {f.owns.map((o) => <li>{o}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="tm-time wrap" aria-labelledby="time-title">
+    <figure class="tm-photo tm-photo-tall">
+      <img
+        src="/brand/team/pergola-640.webp"
+        srcset="/brand/team/pergola-640.webp 640w, /brand/team/pergola-1000.webp 1000w"
+        sizes="(min-width: 900px) 30rem, calc(100vw - 2 * var(--gutter))"
+        width="1000"
+        height="1503"
+        alt="Jonathan and John climbing a long outdoor staircase under a terracotta pergola, mid-conversation."
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+    <div>
+      <p class="kicker">Timeline</p>
+      <h2 id="time-title" class="t-title tm-h2">so far.</h2>
+      <ol class="tm-timeline">
+        {
+          timeline.map((t, i) => (
+            <li data-reveal style={`--d:${i}`}>
+              <span class="tm-when">{t.when}</span>
+              <span class="tm-what">{t.what}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="tm-cta wrap" aria-labelledby="cta-title">
+    <h2 id="cta-title" class="t-title tm-h2">come do something<br />with us.</h2>
+    <p class="tm-cta-text">
+      We read every email. Say hi at <a href={`mailto:${SITE.emails.admin}`}>{SITE.emails.admin}</a>.
+    </p>
+    <a href={SITE.waitlistPath} class="cta" data-cta="team">
+      Join the waitlist
+      <span class="cta-arrow" set:html={arrow + arrow} />
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .tm-hero {
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem);
+  }
+  .tm-title {
+    color: var(--ink);
+    font-size: clamp(2.6rem, 9vw, 8.5rem);
+    margin-block: 1rem 2rem;
+  }
+  .tm-lead {
+    max-width: 42rem;
+    font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .tm-photo {
+    margin: 0;
+    overflow: hidden;
+    border-radius: clamp(1rem, 2vw, 1.75rem);
+    background: var(--paper-elevated);
+    border: 0.7px solid var(--edge);
+  }
+  .tm-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tm-photo-hero {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+    aspect-ratio: 3 / 2;
+  }
+  .tm-photo-hero img {
+    object-position: 50% 45%;
+  }
+
+  .tm-stats {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .tm-stats li {
+    display: grid;
+    gap: 0.35rem;
+    padding-top: 1rem;
+    border-top: 0.7px solid var(--edge);
+  }
+  .tm-stat-n {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--accent-ink);
+  }
+  .tm-stat-d {
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .tm-h2 {
+    color: var(--ink);
+    margin-block: 0.75rem 2rem;
+  }
+
+  .tm-stories {
+    padding-block: clamp(4rem, 8vw, 6rem);
+    border-top: 0.7px solid var(--edge);
+  }
+  .tm-story-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .tm-story {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: 1.25rem;
+    background: var(--paper-elevated);
+    border: 0.7px solid var(--edge);
+  }
+  .tm-story-who {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--accent-ink);
+  }
+  .tm-story-title {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-block: 0.5rem 1rem;
+  }
+  .tm-story p:not(.tm-story-who) {
+    color: var(--ink-muted);
+    line-height: 1.65;
+    max-width: 36rem;
+  }
+  .tm-story p + p {
+    margin-top: 1rem;
+  }
+
+  .tm-thread {
+    background: #4a2a1a;
+    color: #f6ece3;
+  }
+  :global(.dark) .tm-thread {
+    background: #2a1810;
+  }
+  .tm-thread-inner {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+  .tm-thread .kicker {
+    color: #f2c4a5;
+  }
+  .tm-thread-title {
+    color: #f6ece3;
+  }
+  .tm-thread-text {
+    max-width: 40rem;
+    font-size: var(--fs-lede);
+    line-height: 1.6;
+    color: #e3d3c6;
+  }
+  .tm-thread-link {
+    color: #f6ece3;
+  }
+
+  .tm-roles {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(4rem, 8vw, 6rem);
+  }
+  .tm-roles-text {
+    max-width: 32rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+  .tm-photo-roles {
+    aspect-ratio: 3 / 2;
+  }
+  .tm-founders {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .tm-card {
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border-radius: 1.25rem;
+    background: var(--paper-elevated);
+    border: 0.7px solid var(--edge);
+  }
+  .tm-card-name {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .tm-card-role {
+    margin-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--accent-ink);
+  }
+  .tm-owns {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tm-owns li {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 0.7px solid var(--edge);
+    background: var(--background);
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+  }
+
+  .tm-time {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(4rem, 8vw, 6rem);
+    border-top: 0.7px solid var(--edge);
+    align-items: center;
+  }
+  .tm-photo-tall {
+    aspect-ratio: 2 / 3;
+    max-height: 80svh;
+    max-width: 30rem;
+  }
+  .tm-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .tm-timeline li {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 1rem;
+    border-bottom: 0.7px solid var(--edge);
+  }
+  .tm-timeline li:last-child {
+    border-bottom: 0;
+  }
+  .tm-when {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--accent-ink);
+  }
+  .tm-what {
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .tm-cta {
+    padding-block: clamp(3.5rem, 7vw, 5rem) 2rem;
+    border-top: 0.7px solid var(--edge);
+  }
+  .tm-cta-text {
+    color: var(--ink-muted);
+    margin-bottom: 1.75rem;
+  }
+  .tm-cta-text a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 700px) {
+    .tm-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+  @media (min-width: 900px) {
+    .tm-photo-hero {
+      aspect-ratio: 2 / 1;
+    }
+    .tm-story-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tm-roles {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      column-gap: 4rem;
+    }
+    .tm-founders {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tm-time {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 4rem;
+    }
+  }
+</style>

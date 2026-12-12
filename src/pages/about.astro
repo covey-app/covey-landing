@@ -62,6 +62,7 @@ const views = ["front", "side-right", "back", "side-left"] as const;
           {" "}{CITY_SHORT}, where we live.
         </p>
       </div>
+      <a href="/team" class="arrow-link ab-team">Meet the two of us behind it <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
 
@@ -189,6 +190,9 @@ const views = ["front", "side-right", "back", "side-left"] as const;
   .ab-cols {
     display: grid;
     gap: 1.25rem;
+  }
+  .ab-team {
+    justify-self: start;
   }
   .ab-cols p {
     font-size: 1.0625rem;

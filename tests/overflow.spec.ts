@@ -4,6 +4,7 @@ import { mockWeather } from "./fixtures/weather";
 const ROUTES = [
   "/",
   "/about",
+  "/team",
   "/contact",
   "/links",
   "/testimonials",
