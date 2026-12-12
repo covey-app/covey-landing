@@ -1,15 +1,16 @@
 ---
 /*
- * /team — Covey's founders: how each got here, the mission, beliefs and
- * goals, who leads what, and a short timeline. Lives in the About room
+ * /team — Covey's founders: how each got here, who leads what, and a short
+ * timeline. Lives in the About room
  * (same clay ground), and /about links here.
  *
  * Story facts come from the owner (2026-12-12). The photographs are real,
  * taken of the founders, unlike the mood photos in src/lib/photos.ts.
  * Captions never say who stands where; the names sit beside the photos.
  *
- * Grass is the Meadow lawn (styles/meadow.css: top-down, never blades): one
- * tile beside the mission and the closing section. Poppies are the app's
+ * Grass is the Meadow lawn (styles/meadow.css: top-down, never blades) under
+ * the closing section. Mission, beliefs and principles live on /about; this
+ * page carries only what's specific to the founders. Poppies are the app's
  * Covey-team mark, so they sit by the founders' names and dot the lawn.
  *
  * Owner rule: say each thing once. The stories carry the why and no dates;
@@ -36,16 +37,6 @@ const stories = [
   },
 ];
 
-const beliefs = [
-  { t: "small is the point.", d: "A handful of people, so everyone talks and nobody is a face in a crowd." },
-  { t: "anyone can host.", d: "A good group shouldn't depend on one tireless organizer. Starting a small plan should feel easy." },
-];
-
-const goals = [
-  { t: `get ${CITY_SHORT.toLowerCase()} right first.`, d: "We're starting where we live, and getting it right here before anywhere else." },
-  { t: "stay small as we grow.", d: "More cities and more plans, without ever making the plans themselves bigger." },
-];
-
 const founders = [
   {
     name: "Jonathan Wu",
@@ -59,11 +50,6 @@ const founders = [
   },
 ];
 
-const tilePoppies = [
-  { x: 24, y: 30, s: 3.2, r: 8 },
-  { x: 68, y: 22, s: 2.2, r: -14 },
-  { x: 56, y: 70, s: 4.2, r: 22 },
-];
 const lawnPoppies = [
   { x: 30, y: 30, s: 3.4, r: 12 },
   { x: 74, y: 50, s: 5, r: -10 },
@@ -118,52 +104,10 @@ const timeline = [
         ))
       }
     </div>
-  </section>
-
-  <section class="tm-thread" aria-labelledby="thread-title">
-    <div class="wrap tm-thread-inner">
-      <div class="tm-lawn" aria-hidden="true">
-        {tilePoppies.map((q) => <Poppy size={`${q.s}rem`} class="tm-lawn-poppy" style={`left:${q.x}%;top:${q.y}%;rotate:${q.r}deg`} />)}
-      </div>
-      <p class="kicker">Our mission</p>
-      <h2 id="thread-title" class="t-display tm-thread-title">make the second<br />hangout the easy one.</h2>
-      <p class="tm-thread-text">
-        Neither of us found friends by looking for them. We found them in things that kept happening: a
-        team, a table, a trail. Covey is built to give everyone that, starting with one small plan.
-      </p>
-      <a href="/about" class="arrow-link tm-thread-link">How Covey works <Fragment set:html={arrow} /></a>
-    </div>
-  </section>
-
-  <section class="tm-beliefs wrap" aria-label="Beliefs and goals">
-    <div>
-      <p class="kicker">What we believe</p>
-      <ol class="tm-list">
-        {
-          beliefs.map((b, i) => (
-            <li class="tm-tile" data-reveal style={`--d:${i}`}>
-              <span class="tm-n">{String(i + 1).padStart(2, "0")}</span>
-              <h3 class="tm-list-t">{b.t}</h3>
-              <p class="tm-list-d">{b.d}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-    <div>
-      <p class="kicker">Where we're headed</p>
-      <ol class="tm-list">
-        {
-          goals.map((g, i) => (
-            <li class="tm-tile" data-reveal style={`--d:${i}`}>
-              <span class="tm-n">{String(i + 1 + beliefs.length).padStart(2, "0")}</span>
-              <h3 class="tm-list-t">{g.t}</h3>
-              <p class="tm-list-d">{g.d}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
+    <p class="tm-lesson">
+      Neither of us found friends by looking for them. We found them in things that kept happening: a
+      team, a table, a trail.
+    </p>
   </section>
 
   <section class="tm-roles wrap" aria-labelledby="roles-title">
@@ -325,99 +269,21 @@ const timeline = [
     color: var(--ink);
     margin-block: 0.5rem 1rem;
   }
+  .tm-lesson {
+    grid-column: 1 / -1;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    max-width: 48rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
   .tm-story p:not(.tm-story-who) {
     color: var(--ink-muted);
     line-height: 1.65;
     max-width: 36rem;
-  }
-
-  .tm-thread {
-    background: #4a2a1a;
-    color: #f6ece3;
-  }
-  :global(.dark) .tm-thread {
-    background: #2a1810;
-  }
-  .tm-thread-inner {
-    display: grid;
-    gap: 1.25rem;
-    justify-items: start;
-    padding-block: clamp(4rem, 9vw, 7rem);
-  }
-  .tm-thread .kicker {
-    color: #f2c4a5;
-  }
-  .tm-thread-title {
-    color: #f6ece3;
-    font-size: clamp(2.6rem, 5.2vw, 5rem);
-  }
-  .tm-thread-text {
-    max-width: 40rem;
-    font-size: var(--fs-lede);
-    line-height: 1.6;
-    color: #e3d3c6;
-  }
-  .tm-thread-link {
-    color: #f6ece3;
-  }
-  .tm-lawn {
-    order: 10;
-    justify-self: stretch;
-    position: relative;
-    margin-top: 1.5rem;
-    aspect-ratio: 16 / 10;
-    border-radius: clamp(1rem, 2vw, 1.75rem);
-    background: var(--meadow-ground) var(--meadow-lawn) 30% 40% / 1350px auto;
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.08),
-      0 24px 48px -24px rgb(0 0 0 / 0.5);
-  }
-  :global(.tm-lawn-poppy) {
-    position: absolute;
-    translate: -50% -50%;
-    filter: drop-shadow(0 3px 4px rgb(18 40 6 / 0.35));
-  }
-
-  .tm-beliefs {
-    display: grid;
-    gap: 2.5rem;
-    padding-block: clamp(4rem, 8vw, 6rem);
-  }
-  .tm-list {
-    list-style: none;
-    margin: 1.25rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 1rem;
-  }
-  .tm-tile {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(1.5rem, 2.5vw, 2rem);
-    border-radius: 1.25rem;
-    background: var(--paper-elevated);
-    border: 0.7px solid var(--edge);
-  }
-  .tm-n {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-    line-height: 1;
-    letter-spacing: -0.06em;
-    color: var(--accent-ink);
-  }
-  .tm-list-t {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
-    letter-spacing: -0.04em;
-    color: var(--ink);
-    margin-block: 1.75rem 0.5rem;
-  }
-  .tm-list-d {
-    color: var(--ink-muted);
-    line-height: 1.6;
-    max-width: 30rem;
   }
 
   .tm-roles {
@@ -536,6 +402,11 @@ const timeline = [
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+  :global(.tm-lawn-poppy) {
+    position: absolute;
+    translate: -50% -50%;
+    filter: drop-shadow(0 3px 4px rgb(18 40 6 / 0.35));
+  }
   .tm-cta-poppies {
     position: relative;
     height: 7rem;
@@ -547,25 +418,6 @@ const timeline = [
       aspect-ratio: 2 / 1;
     }
     .tm-story-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .tm-thread-inner {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      column-gap: clamp(3rem, 6vw, 6rem);
-      align-content: center;
-    }
-    .tm-thread-inner > :not(.tm-lawn) {
-      grid-column: 1;
-    }
-    .tm-lawn {
-      grid-column: 2;
-      grid-row: 1 / span 4;
-      align-self: stretch;
-      aspect-ratio: auto;
-      min-height: 22rem;
-      margin-top: 0;
-    }
-    .tm-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .tm-roles {
@@ -593,9 +445,8 @@ const timeline = [
       grid-template-columns: minmax(0, 0.7fr) minmax(0, 2fr);
       align-items: start;
     }
-    .tm-beliefs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 1rem;
+    .tm-lesson {
+      grid-column: 2;
     }
   }
 </style>
