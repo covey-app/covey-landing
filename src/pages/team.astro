@@ -1,26 +1,27 @@
 ---
 /*
- * /team — Covey's founders: how each got here, who leads what, and a short
- * timeline. Lives in the About room
- * (same clay ground), and /about links here.
+ * /team — Covey's founders. Four screens, each exactly one screen tall on a
+ * desktop and top-aligned on the same edges (the taste-skill layout rules):
  *
- * Story facts come from the owner (2026-12-12). The photographs are real,
- * taken of the founders, unlike the mood photos in src/lib/photos.ts.
- * Captions never say who stands where; the names sit beside the photos.
+ *   1. hero      names, the line, and the stairs photo filling the screen
+ *   2. stories   pergola photo | heading, both stories, the lesson
+ *   3. roles     heading, founder rows | laptop photo (the mirror of 2)
+ *   4. lawn      timeline and the invitation as two glass cards on Meadow
  *
- * Grass is the Meadow lawn (styles/meadow.css: top-down, never blades) under
- * the closing section. Mission, beliefs and principles live on /about; this
- * page carries only what's specific to the founders. Poppies are the app's
- * Covey-team mark, so they sit by the founders' names and dot the lawn.
+ * Photos fill their frames (object-fit) so each split's two columns end on
+ * the same line. Story facts come from the owner (2026-12-12); the photos
+ * are real, of the founders. Captions never say who stands where.
  *
- * Owner rule: say each thing once. The stories carry the why and no dates;
- * the timeline carries the dates; the role cards carry the titles. The two
- * stories are one paragraph each and kept the same length.
+ * Grass is the Meadow lawn (styles/meadow.css: top-down, never blades).
+ * Poppies are the app's Covey-team mark, by the names and on the lawn.
+ *
+ * Owner rule: say each thing once. Mission, beliefs and principles live on
+ * /about; this page carries only what's specific to the founders.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MeadowGround from "../components/MeadowGround.astro";
 import Poppy from "../components/Poppy.astro";
-import { SITE, APP_STORE, CITY_SHORT } from "../config";
+import { SITE, APP_STORE } from "../config";
 
 const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 
@@ -50,18 +51,19 @@ const founders = [
   },
 ];
 
-const lawnPoppies = [
-  { x: 30, y: 30, s: 3.4, r: 12 },
-  { x: 74, y: 50, s: 5, r: -10 },
-  { x: 46, y: 78, s: 2.4, r: 30 },
-];
-
 const timeline = [
   { when: "2022", what: "We meet through close mutual friends." },
   { when: "May 2026", what: "Jonathan starts building Covey." },
   { when: "June 2026", what: "John joins to help build the technical side." },
   { when: "Sept 2026", what: "John becomes cofounder and CTO." },
   ...(APP_STORE.live ? [{ when: "Dec 2026", what: "Covey goes live on the App Store." }] : []),
+];
+
+// Poppies in the open grass around the two cards (% of the section).
+const lawnPoppies = [
+  { x: 22, y: 86, s: 3.2, r: 12 },
+  { x: 47, y: 92, s: 2.4, r: -18 },
+  { x: 83, y: 84, s: 3.8, r: 28 },
 ];
 ---
 
@@ -70,189 +72,210 @@ const timeline = [
   description="Covey is built by Jonathan Wu (CEO) and John Sesteaga (CTO), to make the second hangout the easy one."
   page="about"
 >
-  <section class="tm-hero wrap">
-    <p class="kicker">The team</p>
-    <h1 class="t-mega tm-title">friends first,<br />cofounders second.</h1>
-    <p class="tm-lead">Meet Jonathan Wu and John Sesteaga.</p>
-    <figure class="tm-photo tm-photo-hero">
-      <img
-        src="/brand/team/stairs-1280.webp"
-        srcset="/brand/team/stairs-640.webp 640w, /brand/team/stairs-1280.webp 1280w, /brand/team/stairs-1920.webp 1920w"
-        sizes="(min-width: 1440px) 82rem, calc(100vw - 2 * var(--gutter))"
-        width="1920"
-        height="1278"
-        alt="Jonathan and John smiling as they walk up a stone staircase from a sunny courtyard."
-        fetchpriority="high"
-        decoding="async"
-      />
-    </figure>
-  </section>
-
-  <section class="tm-stories wrap" aria-labelledby="stories-title">
-    <div class="tm-stories-head">
-      <p class="kicker">How we got here</p>
-      <h2 id="stories-title" class="t-title tm-h2">two paths,<br />same lesson.</h2>
-    </div>
-    <div class="tm-story-grid">
-      {
-        stories.map((s, i) => (
-          <article class="tm-story" data-reveal style={`--d:${i}`}>
-            <p class="tm-story-who">{s.who}</p>
-            <h3 class="tm-story-title">{s.title}</h3>
-            <p>{s.text}</p>
-          </article>
-        ))
-      }
-    </div>
-    <p class="tm-lesson">
-      Neither of us found friends by looking for them. We found them in things that kept happening: a
-      team, a table, a trail.
-    </p>
-  </section>
-
-  <section class="tm-roles wrap" aria-labelledby="roles-title">
-    <div class="tm-roles-col">
-      <p class="kicker">Who does what</p>
-      <h2 id="roles-title" class="t-title tm-h2">two halves<br />of one app.</h2>
-      <ul class="tm-founders">
-        {
-          founders.map((f, i) => (
-            <li class="tm-card" data-reveal style={`--d:${i}`}>
-              <h3 class="tm-card-name">
-                {f.name}
-                <Poppy size="1.35rem" label="Covey team" class="tm-card-poppy" />
-              </h3>
-              <p class="tm-card-role">{f.role}</p>
-              <ul class="tm-owns" aria-label={`${f.name} works on`}>
-                {f.owns.map((o) => <li>{o}</li>)}
-              </ul>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-    <figure class="tm-photo tm-photo-roles">
-      <img
-        src="/brand/team/laptop-1280.webp"
-        srcset="/brand/team/laptop-640.webp 640w, /brand/team/laptop-1280.webp 1280w"
-        sizes="(min-width: 900px) 50vw, calc(100vw - 2 * var(--gutter))"
-        width="1280"
-        height="852"
-        alt="Jonathan and John on orange lounge chairs, one pointing at something on a laptop screen."
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
-  </section>
-
-  <section class="tm-time wrap" aria-labelledby="time-title">
-    <figure class="tm-photo tm-photo-tall">
-      <img
-        src="/brand/team/pergola-640.webp"
-        srcset="/brand/team/pergola-640.webp 640w, /brand/team/pergola-1000.webp 1000w"
-        sizes="(min-width: 900px) 30rem, calc(100vw - 2 * var(--gutter))"
-        width="1000"
-        height="1503"
-        alt="Jonathan and John climbing a long outdoor staircase under a terracotta pergola, mid-conversation."
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
-    <div>
-      <p class="kicker">Timeline</p>
-      <h2 id="time-title" class="t-title tm-h2">so far.</h2>
-      <ol class="tm-timeline">
-        {
-          timeline.map((t, i) => (
-            <li data-reveal style={`--d:${i}`}>
-              <span class="tm-when">{t.when}</span>
-              <span class="tm-what">{t.what}</span>
-            </li>
-          ))
-        }
-      </ol>
+  <section class="tm-screen tm-hero">
+    <div class="wrap tm-hero-inner">
+      <p class="kicker">Jonathan Wu &amp; John Sesteaga</p>
+      <h1 class="t-mega tm-title">friends first,<br />cofounders second.</h1>
+      <figure class="tm-photo tm-fill">
+        <img
+          src="/brand/team/stairs-1280.webp"
+          srcset="/brand/team/stairs-640.webp 640w, /brand/team/stairs-1280.webp 1280w, /brand/team/stairs-1920.webp 1920w"
+          sizes="(min-width: 1440px) 82rem, calc(100vw - 2 * var(--gutter))"
+          width="1920"
+          height="1278"
+          alt="Jonathan and John smiling as they walk up a stone staircase from a sunny courtyard."
+          fetchpriority="high"
+          decoding="async"
+          style="object-position: 50% 52%"
+        />
+      </figure>
     </div>
   </section>
 
-  <section class="tm-cta meadow" aria-labelledby="cta-title">
+  <section class="tm-screen tm-stories-sec" aria-labelledby="stories-title">
+    <div class="wrap tm-split">
+      <figure class="tm-photo tm-fill tm-split-photo">
+        <img
+          src="/brand/team/pergola-640.webp"
+          srcset="/brand/team/pergola-640.webp 640w, /brand/team/pergola-1000.webp 1000w"
+          sizes="(min-width: 900px) 40vw, calc(100vw - 2 * var(--gutter))"
+          width="1000"
+          height="1503"
+          alt="Jonathan and John climbing a long outdoor staircase under a terracotta pergola, mid-conversation."
+          loading="lazy"
+          decoding="async"
+          style="object-position: 50% 72%"
+        />
+      </figure>
+      <div class="tm-split-text">
+        <p class="kicker">How we got here</p>
+        <h2 id="stories-title" class="t-title tm-h2">two paths,<br />same lesson.</h2>
+        <div class="tm-stories">
+          {
+            stories.map((s) => (
+              <article class="tm-story">
+                <p class="tm-story-who">{s.who}</p>
+                <h3 class="tm-story-title">{s.title}</h3>
+                <p class="tm-story-text">{s.text}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="tm-lesson">
+          Neither of us found friends by looking for them. We found them in things that kept happening: a
+          team, a table, a trail.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm-screen" aria-labelledby="roles-title">
+    <div class="wrap tm-split tm-split--mirror">
+      <div class="tm-split-text">
+        <p class="kicker">Who does what</p>
+        <h2 id="roles-title" class="t-title tm-h2">two halves<br />of one app.</h2>
+        <ul class="tm-founders">
+          {
+            founders.map((f) => (
+              <li class="tm-founder">
+                <h3 class="tm-founder-name">
+                  {f.name}
+                  <Poppy size="1.35rem" label="Covey team" />
+                </h3>
+                <p class="tm-founder-role">{f.role}</p>
+                <ul class="tm-owns" aria-label={`${f.name} works on`}>
+                  {f.owns.map((o) => <li>{o}</li>)}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <figure class="tm-photo tm-fill tm-split-photo">
+        <img
+          src="/brand/team/laptop-1280.webp"
+          srcset="/brand/team/laptop-640.webp 640w, /brand/team/laptop-1280.webp 1280w"
+          sizes="(min-width: 900px) 55vw, calc(100vw - 2 * var(--gutter))"
+          width="1280"
+          height="852"
+          alt="Jonathan and John on orange lounge chairs, one pointing at something on a laptop screen."
+          loading="lazy"
+          decoding="async"
+          style="object-position: 50% 55%"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="tm-screen tm-lawn meadow" aria-labelledby="time-title">
     <MeadowGround fadeTop="var(--page-bg)" fadeBottom="var(--page-bg)" />
-    <div class="wrap tm-cta-inner">
-      <div class="tm-cta-card liquid-glass">
-        <h2 id="cta-title" class="t-title tm-h2">come do something<br />with us.</h2>
-        <p class="tm-cta-text">
+    <div class="tm-lawn-poppies" aria-hidden="true">
+      {lawnPoppies.map((q) => <Poppy size={`${q.s}rem`} class="tm-lawn-poppy" style={`left:${q.x}%;top:${q.y}%;rotate:${q.r}deg`} />)}
+    </div>
+    <div class="wrap tm-lawn-grid">
+      <div class="tm-glass liquid-glass">
+        <h2 id="time-title" class="t-title tm-h2">so far.</h2>
+        <ol class="tm-timeline">
+          {
+            timeline.map((t) => (
+              <li>
+                <span class="tm-when">{t.when}</span>
+                <span class="tm-what">{t.what}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="tm-glass liquid-glass tm-invite">
+        <h2 class="t-title tm-h2">come do something<br />with us.</h2>
+        <p class="tm-invite-text">
           Say hi at <a href={`mailto:${SITE.emails.admin}`}>{SITE.emails.admin}</a>.
         </p>
-        <a href={SITE.waitlistPath} class="cta" data-cta="team">
+        <a href={SITE.waitlistPath} class="cta tm-invite-cta" data-cta="team">
           Join the waitlist
           <span class="cta-arrow" set:html={arrow + arrow} />
         </a>
-      </div>
-      <div class="tm-cta-poppies" aria-hidden="true">
-        {lawnPoppies.map((q) => <Poppy size={`${q.s}rem`} class="tm-lawn-poppy" style={`left:${q.x}%;top:${q.y}%;rotate:${q.r}deg`} />)}
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .tm-hero {
-    padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem);
+  /* One screen per section on a desktop; the sticky header (4rem) sits over
+     each screen's top, so content starts a fixed step below it. */
+  .tm-screen {
+    --header-h: calc(4rem + env(safe-area-inset-top, 0px));
+    --pad: clamp(2.5rem, 5vh, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    padding-block: calc(var(--header-h) + var(--pad)) var(--pad);
   }
-  .tm-title {
-    color: var(--ink);
-    font-size: clamp(2.6rem, 9vw, 8.5rem);
-    margin-block: 1rem 2rem;
-  }
-  .tm-lead {
-    max-width: 42rem;
-    font-size: clamp(1.2rem, 2.2vw, 1.75rem);
-    line-height: 1.35;
-    color: var(--ink);
+  .tm-screen > .wrap {
+    flex: 1;
+    min-height: 0;
   }
 
   .tm-photo {
+    position: relative;
     margin: 0;
     overflow: hidden;
     border-radius: clamp(1rem, 2vw, 1.75rem);
     background: var(--paper-elevated);
-    border: 0.7px solid var(--edge);
   }
   .tm-photo img {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .tm-photo-hero {
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-    aspect-ratio: 3 / 2;
-  }
-  .tm-photo-hero img {
-    object-position: 50% 45%;
-  }
 
   .tm-h2 {
     color: var(--ink);
-    margin-block: 0.75rem 2rem;
+    margin-top: 0.75rem;
+  }
+  .tm-glass .tm-h2 {
+    margin-top: 0;
   }
 
-  .tm-stories {
-    padding-block: clamp(4rem, 8vw, 6rem);
-    border-top: 0.7px solid var(--edge);
+  /* 1. Hero */
+  .tm-hero {
+    margin-top: calc(var(--header-h) * -1);
   }
+  .tm-hero-inner {
+    display: flex;
+    flex-direction: column;
+  }
+  .tm-title {
+    color: var(--ink);
+    font-size: clamp(2.6rem, 9vw, 8.25rem);
+    margin-block: 1rem clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .tm-hero .tm-fill {
+    flex: 1;
+    min-height: 22rem;
+  }
+
+  /* 2 and 3. Splits: text and photo on the 12 columns, ending level. */
+  .tm-split {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .tm-split-photo {
+    min-height: 26rem;
+  }
+  .tm-split-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .tm-split-text .tm-h2 {
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+
   .tm-stories {
     display: grid;
-    gap: 0.5rem 3rem;
-  }
-  .tm-story-grid {
-    display: grid;
-    gap: 1.25rem;
-  }
-  .tm-story {
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    border-radius: 1.25rem;
-    background: var(--paper-elevated);
-    border: 0.7px solid var(--edge);
+    gap: 2rem;
   }
   .tm-story-who {
     font-family: var(--font-mono);
@@ -263,70 +286,62 @@ const timeline = [
   .tm-story-title {
     font-family: var(--font-mono);
     font-weight: 600;
-    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-size: clamp(1.3rem, 1.8vw, 1.6rem);
     line-height: 1.15;
     letter-spacing: -0.04em;
     color: var(--ink);
-    margin-block: 0.5rem 1rem;
+    margin-block: 0.5rem 0.75rem;
+  }
+  .tm-story-text {
+    color: var(--ink-muted);
+    font-size: 1.0625rem;
+    line-height: 1.65;
   }
   .tm-lesson {
-    grid-column: 1 / -1;
-    margin-top: clamp(2rem, 4vw, 3rem);
-    max-width: 48rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--edge);
     font-family: var(--font-mono);
     font-weight: 500;
-    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    font-size: clamp(1.2rem, 1.9vw, 1.6rem);
     line-height: 1.35;
     letter-spacing: -0.03em;
     color: var(--ink);
   }
-  .tm-story p:not(.tm-story-who) {
-    color: var(--ink-muted);
-    line-height: 1.65;
-    max-width: 36rem;
-  }
 
-  .tm-roles {
-    display: grid;
-    gap: 2rem;
-    padding-block: clamp(4rem, 8vw, 6rem);
-    border-top: 0.7px solid var(--edge);
-  }
-  .tm-photo-roles {
-    aspect-ratio: 3 / 2;
-  }
+  /* The stories' closing line and the founder rows sit on the photo's
+     bottom line, so both columns of a split end level. */
   .tm-founders {
     list-style: none;
-    margin: 0;
+    margin: auto 0 0;
     padding: 0;
-    display: grid;
-    gap: 1rem;
   }
-  .tm-card {
-    padding: clamp(1.5rem, 3vw, 2rem);
-    border-radius: 1.25rem;
-    background: var(--paper-elevated);
-    border: 0.7px solid var(--edge);
+  .tm-founder {
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--edge);
   }
-  .tm-card-name {
+  .tm-founder:last-child {
+    border-bottom: 1px solid var(--edge);
+  }
+  .tm-founder-name {
     display: flex;
     align-items: center;
     gap: 0.6rem;
     font-family: var(--font-mono);
     font-weight: 600;
-    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
     letter-spacing: -0.04em;
     color: var(--ink);
   }
-  .tm-card-role {
+  .tm-founder-role {
     margin-top: 0.25rem;
     font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--accent-ink);
   }
   .tm-owns {
     list-style: none;
-    margin: 1.25rem 0 0;
+    margin: 1rem 0 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
@@ -335,38 +350,39 @@ const timeline = [
   .tm-owns li {
     padding: 0.35rem 0.8rem;
     border-radius: 999px;
+    background: var(--paper-elevated);
     border: 0.7px solid var(--edge);
-    background: var(--background);
     color: var(--ink-muted);
     font-size: 0.875rem;
   }
 
-  .tm-time {
-    display: grid;
-    gap: 2.5rem;
-    padding-block: clamp(4rem, 8vw, 6rem);
-    border-top: 0.7px solid var(--edge);
-    align-items: center;
+  /* 4. The lawn: timeline and invitation, two glass cards of one height. */
+  .tm-lawn {
+    position: relative;
+    --fade-h: 4.5rem;
   }
-  .tm-photo-tall {
-    aspect-ratio: 2 / 3;
-    max-height: 80svh;
-    max-width: 30rem;
+  .tm-lawn-grid {
+    display: grid;
+    gap: 1rem;
+    align-content: center;
+  }
+  .tm-glass {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
   }
   .tm-timeline {
     list-style: none;
-    margin: 0;
+    margin: 1.75rem 0 0;
     padding: 0;
-    display: grid;
   }
   .tm-timeline li {
     display: grid;
-    gap: 0.25rem;
-    padding-block: 1rem;
-    border-bottom: 0.7px solid var(--edge);
-  }
-  .tm-timeline li:last-child {
-    border-bottom: 0;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
   }
   .tm-when {
     font-family: var(--font-mono);
@@ -377,76 +393,110 @@ const timeline = [
   .tm-what {
     color: var(--ink);
     font-size: 1.0625rem;
-    line-height: 1.5;
+    line-height: 1.45;
   }
-
-  .tm-cta {
-    padding-block: clamp(8rem, 14vw, 11rem);
-  }
-  .tm-cta-inner {
-    position: relative;
-  }
-  .tm-cta-card {
-    max-width: 34rem;
-    padding: clamp(1.75rem, 4vw, 2.75rem);
-  }
-  .tm-cta-card .tm-h2 {
-    margin-top: 0;
-  }
-  .tm-cta-text {
+  .tm-invite-text {
+    margin-top: 1rem;
     color: var(--ink-muted);
-    margin-bottom: 1.75rem;
   }
-  .tm-cta-text a {
+  .tm-invite-text a {
     color: var(--accent-ink);
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+  .tm-invite-cta {
+    margin-top: 2rem;
+    align-self: start;
+  }
+  .tm-lawn-poppies {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
   }
   :global(.tm-lawn-poppy) {
     position: absolute;
     translate: -50% -50%;
     filter: drop-shadow(0 3px 4px rgb(18 40 6 / 0.35));
   }
-  .tm-cta-poppies {
-    position: relative;
-    height: 7rem;
-    margin-top: 1rem;
-  }
 
-  @media (min-width: 900px) {
-    .tm-photo-hero {
-      aspect-ratio: 2 / 1;
+  @media (min-width: 640px) {
+    .tm-screen {
+      min-height: 100svh;
     }
-    .tm-story-grid {
+    .tm-stories {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .tm-roles {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: 4rem;
-      align-items: stretch;
-    }
-    .tm-photo-roles {
-      aspect-ratio: auto;
-      min-height: 28rem;
-    }
-    .tm-time {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 4rem;
-    }
-    .tm-cta-poppies {
-      position: absolute;
-      inset: -4rem 0 -4rem 42%;
-      height: auto;
-      margin: 0;
+      column-gap: 2.5rem;
     }
   }
-  @media (min-width: 1100px) {
-    .tm-stories {
-      grid-template-columns: minmax(0, 0.7fr) minmax(0, 2fr);
-      align-items: start;
+  /* Tablet, stacked: wide crops so each split stays one screen. */
+  @media (min-width: 640px) and (max-width: 899px) {
+    .tm-screen .tm-split-photo {
+      aspect-ratio: 12 / 5;
+    }
+    .tm-screen .tm-split--mirror .tm-split-photo {
+      aspect-ratio: 21 / 10;
+    }
+  }
+  /* Short or narrow desktops: tighter story type so the split fits. */
+  @media (min-width: 900px) and (max-width: 1199px), (min-width: 900px) and (max-height: 820px) {
+    .tm-story-text {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .tm-story-title {
+      font-size: 1.2rem;
     }
     .tm-lesson {
-      grid-column: 2;
+      font-size: 1.1rem;
+      padding-top: 1rem;
+    }
+    .tm-split-text .tm-h2 {
+      margin-bottom: 1.25rem;
+    }
+  }
+  @media (min-width: 900px) {
+    .tm-split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+    .tm-split--mirror {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .tm-split-photo {
+      min-height: 0;
+    }
+    .tm-lawn-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: stretch;
+      align-content: start;
+    }
+    .tm-invite-cta {
+      margin-top: auto;
+    }
+  }
+  /* Phone: the stories hold two screens' worth, so they take two. */
+  @media (max-width: 639px) {
+    .tm-stories-sec {
+      min-height: 200svh;
+    }
+  }
+  @media (max-width: 899px) {
+    .tm-hero {
+      min-height: 100svh;
+    }
+    .tm-split-photo {
+      order: 2;
+      aspect-ratio: 4 / 5;
+      min-height: 0;
+    }
+    .tm-split--mirror .tm-split-photo {
+      aspect-ratio: 4 / 3;
+    }
+    .tm-lawn {
+      padding-block: calc(var(--header-h) + 3rem) 5rem;
+    }
+    .tm-lawn-poppies :global(.tm-lawn-poppy:first-child) {
+      display: none;
     }
   }
 </style>
