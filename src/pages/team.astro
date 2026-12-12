@@ -79,7 +79,7 @@ const lawnPoppies = [
       <figure class="tm-photo tm-fill">
         <img
           src="/brand/team/stairs-1280.webp"
-          srcset="/brand/team/stairs-640.webp 640w, /brand/team/stairs-1280.webp 1280w, /brand/team/stairs-1920.webp 1920w"
+          srcset="/brand/team/stairs-640.webp 640w, /brand/team/stairs-1280.webp 1280w, /brand/team/stairs-2000.webp 2000w"
           sizes="(min-width: 1440px) 82rem, calc(100vw - 2 * var(--gutter))"
           width="1920"
           height="1278"
@@ -97,10 +97,10 @@ const lawnPoppies = [
       <figure class="tm-photo tm-fill tm-split-photo">
         <img
           src="/brand/team/pergola-640.webp"
-          srcset="/brand/team/pergola-640.webp 640w, /brand/team/pergola-1000.webp 1000w"
+          srcset="/brand/team/pergola-640.webp 640w, /brand/team/pergola-1000.webp 1000w, /brand/team/pergola-1331.webp 1331w"
           sizes="(min-width: 900px) 40vw, calc(100vw - 2 * var(--gutter))"
-          width="1000"
-          height="1503"
+          width="1331"
+          height="2000"
           alt="Jonathan and John climbing a long outdoor staircase under a terracotta pergola, mid-conversation."
           loading="lazy"
           decoding="async"
@@ -154,10 +154,10 @@ const lawnPoppies = [
       <figure class="tm-photo tm-fill tm-split-photo">
         <img
           src="/brand/team/laptop-1280.webp"
-          srcset="/brand/team/laptop-640.webp 640w, /brand/team/laptop-1280.webp 1280w"
-          sizes="(min-width: 900px) 55vw, calc(100vw - 2 * var(--gutter))"
-          width="1280"
-          height="852"
+          srcset="/brand/team/laptop-640.webp 640w, /brand/team/laptop-1280.webp 1280w, /brand/team/laptop-2000.webp 2000w"
+          sizes="(min-width: 900px) 130vh, calc(100vw - 2 * var(--gutter))"
+          width="2000"
+          height="1331"
           alt="Jonathan and John on orange lounge chairs, one pointing at something on a laptop screen."
           loading="lazy"
           decoding="async"
@@ -199,6 +199,51 @@ const lawnPoppies = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Fit each split's text column to its photo: find the largest --fit
+  // (0.8 up to 1.35 for the stories, 1.5 for the founder rows) at which the column, at its own height, still fits the
+  // screen's content height. Desktop only; on phones the photo stacks.
+  const desktop = matchMedia("(min-width: 900px)");
+  function fit() {
+    for (const text of document.querySelectorAll<HTMLElement>(".tm-split-text")) {
+      if (!desktop.matches) {
+        text.style.removeProperty("--fit");
+        continue;
+      }
+      const section = text.closest("section")!;
+      const cs = getComputedStyle(section);
+      const room =
+        document.documentElement.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      text.setAttribute("data-measuring", "");
+      let lo = 0.8;
+      let hi = text.querySelector(".tm-founders") ? 1.5 : 1.35;
+      text.style.setProperty("--fit", String(hi));
+      if (text.offsetHeight <= room) lo = hi;
+      else
+        for (let i = 0; i < 12; i++) {
+          const mid = (lo + hi) / 2;
+          text.style.setProperty("--fit", String(mid));
+          if (text.offsetHeight <= room) lo = mid;
+          else hi = mid;
+        }
+      text.style.setProperty("--fit", lo.toFixed(4));
+      text.removeAttribute("data-measuring");
+    }
+  }
+  let frame = 0;
+  const refit = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(fit);
+  };
+  // The site uses Astro's client router: page-load fires on the first
+  // load and after every navigation back to this page.
+  document.addEventListener("astro:page-load", fit);
+  // Web fonts change the text's height: measure again once each loads.
+  document.fonts.addEventListener("loadingdone", refit);
+  addEventListener("load", refit);
+  addEventListener("resize", refit);
+</script>
 
 <style>
   /* One screen per section on a desktop; the sticky header (4rem) sits over
@@ -437,52 +482,6 @@ const lawnPoppies = [
       aspect-ratio: 21 / 10;
     }
   }
-  /* Taller desktops: type grows with the screen so the columns stay full. */
-  @media (min-width: 1200px) and (min-height: 821px) {
-    .tm-story-text {
-      font-size: clamp(1.0625rem, 0.35rem + 1.2vh, 1.375rem);
-      line-height: 1.7;
-    }
-    .tm-story-title {
-      font-size: clamp(1.5rem, 0.6rem + 1.4vh, 2rem);
-    }
-    .tm-story-who,
-    .tm-founder-role {
-      font-size: clamp(0.8125rem, 0.4rem + 0.6vh, 1rem);
-    }
-    .tm-lesson {
-      font-size: clamp(1.6rem, 0.5rem + 1.9vh, 2.25rem);
-      padding-top: clamp(1.5rem, 2.5vh, 2.25rem);
-    }
-    .tm-founder-name {
-      font-size: clamp(2.125rem, 0.5rem + 2.6vh, 3.25rem);
-    }
-    .tm-owns {
-      gap: 0.6rem;
-      margin-top: clamp(1rem, 1.8vh, 1.5rem);
-    }
-    .tm-owns li {
-      font-size: clamp(0.9375rem, 0.4rem + 0.75vh, 1.125rem);
-      padding: 0.45em 1em;
-    }
-  }
-  /* Short or narrow desktops: tighter story type so the split fits. */
-  @media (min-width: 900px) and (max-width: 1199px), (min-width: 900px) and (max-height: 820px) {
-    .tm-story-text {
-      font-size: 0.9375rem;
-      line-height: 1.55;
-    }
-    .tm-story-title {
-      font-size: 1.2rem;
-    }
-    .tm-lesson {
-      font-size: 1.1rem;
-      padding-top: 1rem;
-    }
-    .tm-split-text .tm-h2 {
-      margin-bottom: 1.25rem;
-    }
-  }
   @media (min-width: 900px) {
     .tm-split {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -494,15 +493,35 @@ const lawnPoppies = [
     .tm-split-photo {
       min-height: 0;
     }
-    /* The text column is as tall as the photo. Its spare height goes
-       evenly above and below the stories, never into one hole... */
+    /* The text column is as tall as the photo. The stories and the
+       founder rows are set in em of one size, --fit, which the script
+       below picks per screen so the column's text ends on the photo's
+       bottom line: the stories sit right under the heading, nothing
+       floats. Whatever rounding is left goes above the lesson and into
+       the founder bands, a few pixels at most. */
+    .tm-stories,
+    .tm-founders {
+      font-size: calc(var(--fit, 1) * 1rem);
+    }
     .tm-stories {
-      margin-block: auto;
+      column-gap: 2.5em;
+      margin-bottom: 2em;
+    }
+    .tm-story-who {
+      font-size: 0.8125em;
+    }
+    .tm-story-title {
+      font-size: 1.5em;
+      margin-block: 0.4em 0.55em;
+    }
+    .tm-story-text {
+      font-size: 1.0625em;
+      line-height: 1.65;
     }
     .tm-lesson {
-      margin-top: 0;
+      font-size: calc(var(--fit, 1) * 1.5rem);
+      padding-top: 1em;
     }
-    /* ...and the founder rows split it into two equal bands. */
     .tm-founders {
       flex: 1;
       display: flex;
@@ -514,6 +533,25 @@ const lawnPoppies = [
       display: flex;
       flex-direction: column;
       justify-content: center;
+      padding-block: 1.5em;
+    }
+    .tm-founder-name {
+      font-size: 2em;
+    }
+    .tm-founder-role {
+      font-size: 0.875em;
+    }
+    .tm-owns {
+      margin-top: 1em;
+      gap: 0.5em;
+    }
+    .tm-owns li {
+      font-size: 0.9375em;
+      padding: 0.4em 0.95em;
+    }
+    /* While the script measures, the column takes its own height. */
+    .tm-split-text[data-measuring] {
+      align-self: start;
     }
     .tm-lawn-grid {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
