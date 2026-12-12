@@ -185,9 +185,9 @@ test.describe("without JavaScript", () => {
   });
 });
 
-test("the home hero CTA opens the waitlist page", async ({ page }) => {
+test("the home hero's App Store badge links to the listing", async ({ page }) => {
   await page.goto("/");
-  await page.locator("a[data-cta='hero']").click();
-  await expect(page).toHaveURL(/\/waitlist\/?$/);
-  await expect(emailField(page)).toBeEditable();
+  const badge = page.locator("a[data-cta='hero']");
+  await expect(badge).toHaveAttribute("href", /^https:\/\/apps\.apple\.com\//);
+  await expect(badge.getByRole("img", { name: /on the App Store/ })).toBeVisible();
 });

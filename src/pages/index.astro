@@ -9,12 +9,14 @@
  * Every screen is a capture of the iOS app in the Meadow theme with demo
  * data (docs/app-screens.md), and follows the site's light/dark toggle.
  *
- * Prominent waitlist CTAs: two — the header and the hero. Every product claim
+ * Prominent CTAs: two — the header's "Download for iOS" and the hero's
+ * App Store badge (the waitlist, both, while the listing isn't live). Every product claim
  * traces to shipped behavior in covey-ios (docs/landing-audit-2026-09-26.md
  * §2): headcount is host-set (default 6), and there's no "plan again" or
  * invite-past-attendees feature yet.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { APP_STORE } from "../config";
 import HomeHero from "../components/home/HomeHero.astro";
 import HomeProblem from "../components/home/HomeProblem.astro";
 import HomeMission from "../components/home/HomeMission.astro";
@@ -25,7 +27,7 @@ import HomeAfter from "../components/home/HomeAfter.astro";
 
 <BaseLayout
   title="Do it together"
-  description="Your friends aren't into everything you're into. Covey finds people who are, so you don't have to go alone, and next time you've got someone to go with. Join the waitlist."
+  description={`Your friends aren't into everything you're into. Covey finds people who are, so you don't have to go alone, and next time you've got someone to go with. ${APP_STORE.live ? "Download Covey for iOS." : "Join the waitlist."}`}
   page="home"
 >
   <HomeHero />

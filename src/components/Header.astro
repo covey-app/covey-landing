@@ -1,7 +1,9 @@
 ---
 /*
- * Global header. Two destinations and one action:
- *   Events · About            [Join the waitlist]
+ * Global header. Four destinations and one action:
+ *   Events · About · Team · Links            [Download for iOS]
+ * The action is PRIMARY_CTA (config.ts): the App Store listing while it's
+ * live, the waitlist otherwise.
  * "Sign in" for existing members lives in the mobile menu and the footer.
  *
  * The current page carries a small plume-colored marker with a shared
@@ -11,17 +13,20 @@
  */
 import AppIcon from "./AppIcon.astro";
 import ThemeToggle from "./ThemeToggle.astro";
-import { SITE } from "../config";
+import { SITE, PRIMARY_CTA } from "../config";
 
 const links = [
   { href: "/events", label: "Events" },
   { href: "/about", label: "About" },
+  { href: "/team", label: "Team" },
+  { href: "/links", label: "Links" },
 ];
 
 const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
 const path = normalize(new URL(Astro.request.url).pathname);
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
-const onWaitlist = path.startsWith(SITE.waitlistPath);
+// The waitlist button would point at the page you're on; the App Store one never does.
+const hideCta = !PRIMARY_CTA.external && path.startsWith(SITE.waitlistPath);
 
 const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 ---
@@ -47,9 +52,9 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     <div class="header-actions">
       <ThemeToggle />
       {
-        !onWaitlist && (
-          <a href={SITE.waitlistPath} class="cta cta-sm header-cta" data-cta="header">
-            Join the waitlist
+        !hideCta && (
+          <a href={PRIMARY_CTA.href} class="cta cta-sm header-cta" data-cta="header">
+            {PRIMARY_CTA.label}
             <span class="cta-arrow" set:html={arrow + arrow} />
           </a>
         )
@@ -72,9 +77,9 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
           ))
         }
       </ul>
-      <div class="menu-foot" style="--i:5">
-        <a href={SITE.waitlistPath} class="cta menu-cta" data-cta="mobile-menu">
-          Join the waitlist
+      <div class="menu-foot" style={`--i:${links.length + 1}`}>
+        <a href={PRIMARY_CTA.href} class="cta menu-cta" data-cta="mobile-menu">
+          {PRIMARY_CTA.label}
           <span class="cta-arrow" set:html={arrow + arrow} />
         </a>
         <a href={SITE.signInUrl} class="menu-signin">Already a member? Sign in</a>

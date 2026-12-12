@@ -3,7 +3,7 @@
  * Footer: a sign-off line set big, then the directory.
  */
 import AppIcon from "./AppIcon.astro";
-import { SITE } from "../config";
+import { SITE, PRIMARY_CTA } from "../config";
 
 const cols: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
   {
@@ -13,7 +13,8 @@ const cols: { title: string; links: { href: string; label: string; external?: bo
       { href: "/events", label: "Events" },
       { href: "/about", label: "About" },
       { href: "/team", label: "Team" },
-      { href: SITE.waitlistPath, label: "Join the waitlist" },
+      { href: "/links", label: "Links" },
+      { href: PRIMARY_CTA.href, label: PRIMARY_CTA.label },
       { href: SITE.signInUrl, label: "Sign in" },
     ],
   },

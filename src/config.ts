@@ -15,10 +15,10 @@ export const SITE = {
   // and must never be duplicated in the Expo tree.
   appUrl: "https://go.coveyapp.co",
 
-  // Pre-launch, every primary CTA is "Join the waitlist" (product decision,
-  // 2026-10-14). The form lives on the home page (#waitlist) and on its own
-  // page here; /signup forwards to it, which is where covey-web's "Join the
-  // waitlist" links already point. go.coveyapp.co stays up and untouched.
+  // The waitlist page (and /signup, where covey-web's old "Join the
+  // waitlist" links point) stays up. Since the App Store listing went live,
+  // the site's primary button is "Download for iOS" (PRIMARY_CTA below);
+  // the waitlist is the fallback if the listing is ever pulled.
   waitlistPath: "/waitlist",
   // Existing members ("Sign in" in the header, mobile menu, and footer).
   signInUrl: "https://go.coveyapp.co/login",
@@ -81,3 +81,12 @@ export const APP_STORE = {
     ? `The iPhone app, “${SITE.appStoreName}”, is on the App Store.`
     : `The iPhone app, “${SITE.appStoreName}”, is coming soon to the App Store.`,
 } as const;
+
+/**
+ * The site's one primary action (header, mobile menu, footer, /team): the
+ * App Store listing once it's live (owner, 2026-12-12: "Download for iOS"),
+ * the waitlist before that or if the listing is ever pulled.
+ */
+export const PRIMARY_CTA = appStoreLive
+  ? { href: SITE.appStoreUrl as string, label: "Download for iOS", external: true }
+  : { href: SITE.waitlistPath, label: "Join the waitlist", external: false };

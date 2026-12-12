@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EmptyState from "../components/EmptyState.astro";
-import { SITE } from "../config";
+import { PRIMARY_CTA } from "../config";
 ---
 
 <BaseLayout
@@ -23,7 +23,7 @@ import { SITE } from "../config";
       title="Nothing to show yet — honestly."
       body="Were you part of an early plan? If you'd be happy to share how it went, we'd love to feature your story here."
     >
-      <a href={SITE.waitlistPath} class="btn btn-primary" data-cta="empty-state">Join the waitlist</a>
+      <a href={PRIMARY_CTA.href} class="btn btn-primary" data-cta="empty-state">{PRIMARY_CTA.label}</a>
       <a href="/contact" class="btn btn-secondary">Share your story</a>
     </EmptyState>
 

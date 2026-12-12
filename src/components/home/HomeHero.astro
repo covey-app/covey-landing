@@ -25,6 +25,10 @@
  * never on a panel. Quinn is lit by the lawn (green bounce light, a
  * shade-coloured shadow) and toned down a touch so he sits in it.
  *
+ * The hero's button is Apple's official "Download on the App Store" badge
+ * (public/brand/app-store/, unmodified; black on the lawn in both themes,
+ * where the words are light), shown only while APP_STORE.live.
+ *
  * Light mode reads like the night (owner, 2026-11-15): no white lift pooled
  * behind the words. Instead the whole lawn takes an even, light shade of its
  * own green (--lift, below) and the words go light, as they are in dark
@@ -38,7 +42,7 @@ import Phone from "../Phone.astro";
 import MeadowGround from "../MeadowGround.astro";
 import Icon from "../Icon.astro";
 import { CATEGORIES, type Category } from "../../lib/categories";
-import { SITE } from "../../config";
+import { SITE, APP_STORE } from "../../config";
 
 // x/y: the bubble's centre, s: its diameter, all % of the stage. depth: px
 // of pointer travel. f: fly-in offset (vw/vh). back: sits behind Quinn.
@@ -62,7 +66,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   <MeadowGround fadeBottom="var(--ink)" />
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="kicker hero-kicker" style="--i:0">Waitlist open</p>
+      <p class="kicker hero-kicker" style="--i:0">{APP_STORE.live ? "Now on the App Store" : "Waitlist open"}</p>
       <h1 id="hero-title" class="hero-title t-mega">
         <span class="line" style="--i:1"><span>do it</span></span>
         <span class="line" style="--i:2"><span class="accent-word">together.</span></span>
@@ -73,10 +77,23 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
         you've already got someone to go with.
       </p>
       <div class="hero-actions" style="--i:4">
-        <a href={SITE.waitlistPath} class="cta" data-cta="hero">
-          Join the waitlist
-          <span class="cta-arrow" set:html={arrow + arrow} />
-        </a>
+        {
+          APP_STORE.live ? (
+            <a href={APP_STORE.url!} class="store-badge" data-cta="hero">
+              <img
+                src="/brand/app-store/download-on-the-app-store-black.svg"
+                width="156"
+                height="52"
+                alt={`Download ${APP_STORE.name} on the App Store`}
+              />
+            </a>
+          ) : (
+            <a href={SITE.waitlistPath} class="cta" data-cta="hero">
+              Join the waitlist
+              <span class="cta-arrow" set:html={arrow + arrow} />
+            </a>
+          )
+        }
         <a href="#how" class="arrow-link">
           See how it works
           <span set:html={arrow} />
@@ -201,6 +218,33 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     line-height: 1.55;
     color: var(--ink-muted);
     margin-bottom: 1.75rem;
+  }
+  .store-badge {
+    display: inline-block;
+    border-radius: 10px;
+    transition: transform var(--motion-snappy);
+  }
+  .store-badge img {
+    display: block;
+    /* Apple's minimum is 40px tall on screen. */
+    height: 3.25rem;
+    width: auto;
+  }
+  @media (hover: hover) {
+    .store-badge:hover {
+      transform: translateY(-2px);
+    }
+  }
+  .store-badge:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .store-badge {
+      transition: none;
+    }
+    .store-badge:hover {
+      transform: none;
+    }
   }
   .hero-actions {
     display: flex;

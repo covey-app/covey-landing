@@ -15,13 +15,22 @@
  * Grass is the Meadow lawn (styles/meadow.css: top-down, never blades).
  * Poppies are the app's Covey-team mark, by the names and on the lawn.
  *
+ * Load-in (every visit, CSS only, skipped under reduced motion): the names
+ * fade up, the headline rises line by line out of its masks, then the
+ * stairs photo lifts into place while the picture inside settles from a
+ * slight zoom. Below the hero (owner, 2026-12-12), each section plays in as
+ * it scrolls into view, once, with the site's [data-reveal] (lib/motion.ts):
+ * its parts rise in a stagger (--d) and each photo settles from the same
+ * slight zoom. On the lawn, reveals rise without fading (meadow.css: glass
+ * can't sit under a fading ancestor).
+ *
  * Owner rule: say each thing once. Mission, beliefs and principles live on
  * /about; this page carries only what's specific to the founders.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MeadowGround from "../components/MeadowGround.astro";
 import Poppy from "../components/Poppy.astro";
-import { SITE, APP_STORE } from "../config";
+import { SITE, APP_STORE, PRIMARY_CTA } from "../config";
 
 const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 
@@ -74,9 +83,12 @@ const lawnPoppies = [
 >
   <section class="tm-screen tm-hero">
     <div class="wrap tm-hero-inner">
-      <p class="kicker">Jonathan Wu &amp; John Sesteaga</p>
-      <h1 class="t-mega tm-title">friends first,<br />cofounders second.</h1>
-      <figure class="tm-photo tm-fill">
+      <p class="kicker tm-enter" style="--i:0">Jonathan Wu &amp; John Sesteaga</p>
+      <h1 class="t-mega tm-title">
+        <span class="tm-line" style="--i:1"><span>friends first,</span></span>
+        <span class="tm-line" style="--i:2"><span>cofounders second.</span></span>
+      </h1>
+      <figure class="tm-photo tm-fill tm-hero-photo">
         <img
           src="/brand/team/stairs-1280.webp"
           srcset="/brand/team/stairs-640.webp 640w, /brand/team/stairs-1280.webp 1280w, /brand/team/stairs-2000.webp 2000w"
@@ -94,7 +106,7 @@ const lawnPoppies = [
 
   <section class="tm-screen tm-stories-sec" aria-labelledby="stories-title">
     <div class="wrap tm-split">
-      <figure class="tm-photo tm-fill tm-split-photo">
+      <figure class="tm-photo tm-fill tm-split-photo" data-reveal style="--d:0">
         <img
           src="/brand/team/pergola-640.webp"
           srcset="/brand/team/pergola-640.webp 640w, /brand/team/pergola-1000.webp 1000w, /brand/team/pergola-1331.webp 1331w"
@@ -108,12 +120,12 @@ const lawnPoppies = [
         />
       </figure>
       <div class="tm-split-text">
-        <p class="kicker">How we got here</p>
-        <h2 id="stories-title" class="t-title tm-h2">two paths,<br />same lesson.</h2>
+        <p class="kicker" data-reveal style="--d:1">How we got here</p>
+        <h2 id="stories-title" class="t-title tm-h2" data-reveal style="--d:2">two paths,<br />same lesson.</h2>
         <div class="tm-stories">
           {
-            stories.map((s) => (
-              <article class="tm-story">
+            stories.map((s, i) => (
+              <article class="tm-story" data-reveal style={`--d:${3 + i}`}>
                 <p class="tm-story-who">{s.who}</p>
                 <h3 class="tm-story-title">{s.title}</h3>
                 <p class="tm-story-text">{s.text}</p>
@@ -121,7 +133,7 @@ const lawnPoppies = [
             ))
           }
         </div>
-        <p class="tm-lesson">
+        <p class="tm-lesson" data-reveal style="--d:5">
           Neither of us found friends by looking for them. We found them in things that kept happening: a
           team, a table, a trail.
         </p>
@@ -132,12 +144,12 @@ const lawnPoppies = [
   <section class="tm-screen" aria-labelledby="roles-title">
     <div class="wrap tm-split tm-split--mirror">
       <div class="tm-split-text">
-        <p class="kicker">Who does what</p>
-        <h2 id="roles-title" class="t-title tm-h2">two halves<br />of one app.</h2>
+        <p class="kicker" data-reveal style="--d:0">Who does what</p>
+        <h2 id="roles-title" class="t-title tm-h2" data-reveal style="--d:1">two halves<br />of one app.</h2>
         <ul class="tm-founders">
           {
-            founders.map((f) => (
-              <li class="tm-founder">
+            founders.map((f, i) => (
+              <li class="tm-founder" data-reveal style={`--d:${2 + i}`}>
                 <h3 class="tm-founder-name">
                   {f.name}
                   <Poppy size="1.35rem" label="Covey team" />
@@ -151,7 +163,7 @@ const lawnPoppies = [
           }
         </ul>
       </div>
-      <figure class="tm-photo tm-fill tm-split-photo">
+      <figure class="tm-photo tm-fill tm-split-photo" data-reveal style="--d:1">
         <img
           src="/brand/team/laptop-1280.webp"
           srcset="/brand/team/laptop-640.webp 640w, /brand/team/laptop-1280.webp 1280w, /brand/team/laptop-2000.webp 2000w"
@@ -173,12 +185,12 @@ const lawnPoppies = [
       {lawnPoppies.map((q) => <Poppy size={`${q.s}rem`} class="tm-lawn-poppy" style={`left:${q.x}%;top:${q.y}%;rotate:${q.r}deg`} />)}
     </div>
     <div class="wrap tm-lawn-grid">
-      <div class="tm-glass liquid-glass">
+      <div class="tm-glass liquid-glass" data-reveal style="--d:0">
         <h2 id="time-title" class="t-title tm-h2">so far.</h2>
         <ol class="tm-timeline">
           {
-            timeline.map((t) => (
-              <li>
+            timeline.map((t, i) => (
+              <li data-reveal style={`--d:${1 + i}`}>
                 <span class="tm-when">{t.when}</span>
                 <span class="tm-what">{t.what}</span>
               </li>
@@ -186,13 +198,13 @@ const lawnPoppies = [
           }
         </ol>
       </div>
-      <div class="tm-glass liquid-glass tm-invite">
+      <div class="tm-glass liquid-glass tm-invite" data-reveal style="--d:2">
         <h2 class="t-title tm-h2">come do something<br />with us.</h2>
         <p class="tm-invite-text">
           Say hi at <a href={`mailto:${SITE.emails.admin}`}>{SITE.emails.admin}</a>.
         </p>
-        <a href={SITE.waitlistPath} class="cta tm-invite-cta" data-cta="team">
-          Join the waitlist
+        <a href={PRIMARY_CTA.href} class="cta tm-invite-cta" data-cta="team">
+          {PRIMARY_CTA.label}
           <span class="cta-arrow" set:html={arrow + arrow} />
         </a>
       </div>
@@ -299,6 +311,68 @@ const lawnPoppies = [
   .tm-hero .tm-fill {
     flex: 1;
     min-height: 22rem;
+  }
+  /* Masks for the rise-in: clip vertically only, so the last glyph's
+     overhang (negative tracking) is never shaved off. */
+  .tm-line {
+    display: block;
+    overflow-x: visible;
+    overflow-y: clip;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+  .tm-line > span {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tm-enter {
+      animation: tm-fade-up 0.7s var(--ease-out) both;
+    }
+    .tm-line > span {
+      animation: tm-rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+      animation-delay: calc(60ms + var(--i) * 90ms);
+    }
+    .tm-hero-photo {
+      animation: tm-lift 1s cubic-bezier(0.2, 0.9, 0.2, 1) 0.32s both;
+    }
+    .tm-hero-photo img {
+      animation: tm-settle 1.6s cubic-bezier(0.2, 0.9, 0.2, 1) 0.32s both;
+    }
+  }
+  /* Scroll reveal: a revealed photo's picture settles from a slight zoom. */
+  :global(.js-motion) .tm-photo[data-reveal] img {
+    transition: transform 1.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+    transition-delay: calc(var(--d, 0) * 70ms);
+  }
+  :global(.js-motion) .tm-photo[data-reveal]:not(:global(.is-in)) img {
+    transform: scale(1.08);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js-motion) .tm-photo[data-reveal]:not(:global(.is-in)) img {
+      transform: none;
+    }
+  }
+  @keyframes tm-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes tm-rise {
+    from {
+      transform: translateY(108%);
+    }
+  }
+  @keyframes tm-lift {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+  }
+  @keyframes tm-settle {
+    from {
+      transform: scale(1.08);
+    }
   }
 
   /* 2 and 3. Splits: text and photo on the 12 columns, ending level. */

@@ -4,29 +4,38 @@ import { test, expect } from "@playwright/test";
  * Site structure, navigation, and the redesign's acceptance criteria
  * (docs/redesign-2026-10.md): distinct pages, the primary mark used only to
  * identify the brand, no app-icon tile in the hero, at most two prominent
- * waitlist CTAs on the home page, and motion that respects reduced motion.
+ * CTAs on the home page, and motion that respects reduced motion.
+ *
+ * The App Store listing is live, so the primary CTA is "Download for iOS"
+ * (PRIMARY_CTA in src/config.ts) and the hero carries Apple's badge.
  */
+import { SITE } from "../src/config";
+const APP_STORE_URL = SITE.appStoreUrl!;
 
 test.describe("navigation", () => {
-  test("desktop: two destinations, the current one marked, one waitlist CTA", async ({ page }) => {
+  test("desktop: four destinations, the current one marked, one App Store CTA", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     for (const [path, label] of [
       ["/events", "Events"],
       ["/about", "About"],
+      ["/team", "Team"],
+      ["/links", "Links"],
     ] as const) {
       await page.goto(path);
       const nav = page.locator('nav[aria-label="Primary"]');
-      await expect(nav.getByRole("link")).toHaveText(["Events", "About"]);
+      await expect(nav.getByRole("link")).toHaveText(["Events", "About", "Team", "Links"]);
       await expect(nav.locator('a[aria-current="page"]')).toHaveText(label);
     }
     await expect(page.locator("[data-menu-btn]")).toBeHidden();
-    await expect(page.locator("header a[data-cta='header']")).toHaveAttribute("href", "/waitlist");
+    const cta = page.locator("header a[data-cta='header']");
+    await expect(cta).toHaveText(/Download for iOS/);
+    await expect(cta).toHaveAttribute("href", APP_STORE_URL);
   });
 
-  test("the waitlist page doesn't advertise itself in the header", async ({ page }) => {
+  test("the waitlist page's header points at the App Store, not back at itself", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/waitlist");
-    await expect(page.locator("header a[data-cta='header']")).toHaveCount(0);
+    await expect(page.locator("header a[data-cta='header']")).toHaveAttribute("href", APP_STORE_URL);
   });
 
   test("phones: full-screen menu with every destination, the CTA, and sign in", async ({ page }) => {
@@ -36,8 +45,8 @@ test.describe("navigation", () => {
     await page.locator("[data-menu-btn]").click();
     const menu = page.locator("[data-menu-panel]");
     await expect(menu).toBeVisible();
-    await expect(menu.locator(".menu-list a")).toHaveText(["Home", "Events", "About"]);
-    await expect(menu.getByRole("link", { name: "Join the waitlist" })).toHaveAttribute("href", "/waitlist");
+    await expect(menu.locator(".menu-list a")).toHaveText(["Home", "Events", "About", "Team", "Links"]);
+    await expect(menu.getByRole("link", { name: "Download for iOS" })).toHaveAttribute("href", APP_STORE_URL);
     await expect(menu.getByRole("link", { name: /Sign in/ })).toHaveAttribute("href", "https://go.coveyapp.co/login");
   });
 
@@ -54,15 +63,15 @@ test.describe("navigation", () => {
 });
 
 test.describe("home page (acceptance criteria)", () => {
-  test("at most two prominent waitlist CTAs — header and hero — and no form", async ({ page }) => {
+  test("at most two prominent CTAs — header and hero, both the App Store — and no form", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
     const visible = await page.locator("a[data-cta]").evaluateAll((els) =>
       els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => [e.getAttribute("data-cta"), e.getAttribute("href")]),
     );
     expect(visible).toEqual([
-      ["header", "/waitlist"],
-      ["hero", "/waitlist"],
+      ["header", APP_STORE_URL],
+      ["hero", APP_STORE_URL],
     ]);
     await expect(page.locator("main form[action='/api/waitlist']")).toHaveCount(0);
   });

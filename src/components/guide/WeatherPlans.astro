@@ -9,6 +9,11 @@
  * The HTML carries weather-proof ideas ("if it's cold or wet…"), so no-JS
  * visitors, a failed forecast, or a week already past still get something
  * useful; the script replaces them with the forecast cards when it can.
+ *
+ * The days are one row that scrolls sideways at every width (owner,
+ * 2026-12-12: a carousel, never a second row), snapping card to card with
+ * the next one peeking in. Pointer devices also get previous/next arrows,
+ * shown only when the row actually overflows.
  */
 import Icon from "../Icon.astro";
 import { WHATEVER_THE_WEATHER } from "../../lib/weather/ideas";
@@ -33,8 +38,18 @@ const listings = days.map((d) => ({
 
 <section class="wx" id={id} data-wx data-listed-only={listedOnly ? "true" : undefined} data-max={max} aria-labelledby={`${id}-title`}>
   <div class="wx-head">
-    <H id={`${id}-title`} class="wx-title">plans for the weather</H>
-    <p class="wx-sub" data-wx-sub>Ideas for whatever San Francisco does this week.</p>
+    <div class="wx-head-text">
+      <H id={`${id}-title`} class="wx-title">plans for the weather</H>
+      <p class="wx-sub" data-wx-sub>Ideas for whatever San Francisco does this week.</p>
+    </div>
+    <div class="wx-nav" data-wx-nav hidden>
+      <button type="button" class="wx-arrow" data-wx-step="-1" aria-label="Earlier days">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+      </button>
+      <button type="button" class="wx-arrow" data-wx-step="1" aria-label="Later days">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </button>
+    </div>
   </div>
 
   <ul class="wx-days" data-wx-fallback>
@@ -67,8 +82,52 @@ const listings = days.map((d) => ({
     gap: 1.25rem;
   }
   .wx-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .wx-head-text {
     display: grid;
     gap: 0.35rem;
+  }
+  .wx-nav {
+    display: flex;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .wx-nav[hidden] {
+    display: none;
+  }
+  .wx-arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 0.7px solid color-mix(in oklab, var(--edge) 80%, transparent);
+    background: var(--paper-elevated);
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      transform var(--motion-snappy),
+      opacity var(--motion-snappy);
+  }
+  .wx-arrow svg {
+    width: 18px;
+    height: 18px;
+  }
+  .wx-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  @media (hover: hover) {
+    .wx-arrow:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+  }
+  .wx-arrow:not(:disabled):active {
+    transform: scale(0.94);
   }
   .wx-title {
     font-family: var(--font-mono);
@@ -81,43 +140,51 @@ const listings = days.map((d) => ({
     color: var(--ink-muted);
     line-height: 1.5;
   }
+  /* One row that scrolls sideways. The wrap's gutter is borrowed so cards
+     run edge to edge while scrolling, and start on the page's left edge. */
+  .wx {
+    min-width: 0;
+  }
   .wx-days {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   }
   .wx-days[hidden] {
     display: none;
   }
-  /* Phones: the days swipe sideways rather than stacking five tall cards.
-     The wrap's gutter is borrowed so cards run edge to edge while scrolling. */
-  @media (max-width: 639px) {
-    .wx {
-      min-width: 0;
-    }
-    .wx-days:not([hidden]) {
-      display: flex;
-      min-width: 0;
-      /* Contains absolutely positioned descendants (.sr-only), which would
-         otherwise escape the scroller and widen the page. */
-      position: relative;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--gutter, 1.25rem);
-      margin-inline: calc(var(--gutter, 1.25rem) * -1);
-      padding: 0.25rem var(--gutter, 1.25rem) 0.5rem;
-      scrollbar-width: none;
-    }
-    .wx-days::-webkit-scrollbar {
-      display: none;
-    }
+  .wx-days:not([hidden]) {
+    display: flex;
+    gap: 0.75rem;
+    min-width: 0;
+    /* Contains absolutely positioned descendants (.sr-only), which would
+       otherwise escape the scroller and widen the page. */
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter, 1.25rem);
+    margin-inline: calc(var(--gutter, 1.25rem) * -1);
+    padding: 0.25rem var(--gutter, 1.25rem) 0.5rem;
+    scrollbar-width: none;
+  }
+  .wx-days::-webkit-scrollbar {
+    display: none;
+  }
+  .wx-days > :global(.wx-day) {
+    /* Phones: most of a card, the next one peeking. Wider: about three and
+       a bit across, so there's always a card half in view to scroll to. */
+    flex: 0 0 min(80%, 19rem);
+    scroll-snap-align: start;
+  }
+  @media (min-width: 640px) {
     .wx-days > :global(.wx-day) {
-      flex: 0 0 min(80%, 19rem);
-      scroll-snap-align: start;
+      flex-basis: clamp(16rem, 30%, 22rem);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wx-days {
+      scroll-behavior: smooth;
     }
   }
   :global(.wx-day) {
@@ -444,8 +511,48 @@ const listings = days.map((d) => ({
     credit.hidden = false;
   }
 
+  // Previous/next arrows for pointer devices: step one card at a time,
+  // shown only while the visible row overflows.
+  function initArrows(root: HTMLElement) {
+    if (root.dataset.arrows) return;
+    root.dataset.arrows = "true";
+    const nav = root.querySelector<HTMLElement>("[data-wx-nav]");
+    if (!nav) return;
+    const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    const row = () => root.querySelector<HTMLElement>(".wx-days:not([hidden])");
+    const [prev, next] = nav.querySelectorAll<HTMLButtonElement>("[data-wx-step]");
+    const update = () => {
+      const r = row();
+      const overflow = !!r && r.scrollWidth > r.clientWidth + 2;
+      // Only touch [hidden] when it changes: the observer below watches it.
+      const hide = !fine.matches || !overflow;
+      if (nav.hidden !== hide) nav.hidden = hide;
+      if (!r) return;
+      prev.disabled = r.scrollLeft < 4;
+      next.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 4;
+    };
+    nav.querySelectorAll<HTMLButtonElement>("[data-wx-step]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const r = row();
+        const card = r?.querySelector<HTMLElement>(".wx-day");
+        if (!r || !card) return;
+        const step = card.offsetWidth + parseFloat(getComputedStyle(r).columnGap || "0");
+        r.scrollBy({ left: Number(b.dataset.wxStep) * step });
+      }),
+    );
+    root.querySelectorAll<HTMLElement>(".wx-days").forEach((r) => r.addEventListener("scroll", update, { passive: true }));
+    // The live row replaces the fallback once the forecast arrives.
+    new MutationObserver(update).observe(root, { subtree: true, attributes: true, attributeFilter: ["hidden"], childList: true });
+    addEventListener("resize", update);
+    fine.addEventListener("change", update);
+    update();
+  }
+
   function init() {
-    document.querySelectorAll<HTMLElement>("[data-wx]").forEach((r) => void initWeather(r));
+    document.querySelectorAll<HTMLElement>("[data-wx]").forEach((r) => {
+      initArrows(r);
+      void initWeather(r);
+    });
   }
   init();
   document.addEventListener("astro:page-load", init);
