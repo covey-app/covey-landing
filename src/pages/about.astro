@@ -13,7 +13,7 @@
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Quinn from "../components/Quinn.astro";
-import { SITE, CITY_SHORT } from "../config";
+import { SITE, CITY_SHORT, APP_STORE } from "../config";
 
 const principles = [
   { n: "01", t: "plans, not profiles.", d: "We don't sell you on someone's photos. We show you what the day actually looks like — where, when, and with how many." },
@@ -27,7 +27,13 @@ const faqs = [
   { q: "How big are the plans?", a: "Small. The host sets the headcount, and it's six seats by default. Date plans are always two." },
   { q: "What's a Covey?", a: "A standing group that plans things together — your climbing crew, book club, or Sunday pickup game. Coveys can be open, request-to-join, or invite-only, and can run a recurring plan weekly, every two weeks, or monthly." },
   { q: "How much does it cost?", a: "Covey is free. Some plans have their own costs — a dinner, a class, a ticket — which you'd cover like any night out." },
-  { q: "When can I start using Covey?", a: `We're opening in waves, starting in ${CITY_SHORT}. Join the waitlist and we'll email you as soon as there's a spot for you. We'd rather tell you when it's real than promise a date.` },
+  // Age and cost are answered elsewhere on this page; this one says how to get it.
+  {
+    q: "When can I start using Covey?",
+    a: APP_STORE.live
+      ? `Now. Download Covey for iOS on the App Store. We're starting in ${CITY_SHORT}, in the US.`
+      : `We're opening in waves, starting in ${CITY_SHORT}. Join the waitlist and we'll email you as soon as there's a spot for you. We'd rather tell you when it's real than promise a date.`,
+  },
   { q: "Is it a dating app?", a: "No. Covey is about real plans first. Dating is an optional opt-in, and most plans are simply people doing something together." },
 ];
 
