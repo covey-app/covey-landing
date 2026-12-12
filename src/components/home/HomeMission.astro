@@ -1,7 +1,8 @@
 ---
 /*
- * The mission, said once and shown: make friends doing things you'd do
- * anyway, without the crowd. One short headline, then the picture: six
+ * The mission, said once and shown (owner, 2026-12-12): anything can be a
+ * third space. No ticket or cover charge needed, and the paid places (the
+ * cafe, the bar) count too; what makes one is the people. One short headline, then the picture: six
  * plans, each a photograph of the thing itself with its activity
  * bubble (the same bubbles that ring Quinn in the hero), a few people
  * already going and one open seat. When the rows scroll in, the open seat
@@ -29,8 +30,8 @@ const plans: { c: Category; name: string; photo: PhotoId; going: Category[] }[] 
   <div class="wrap">
     <p class="kicker" data-reveal>Our mission</p>
     <h2 id="mission-title" class="mission-title" data-reveal>
-      <span class="m-lead">make friends doing things you'd do anyway.</span>
-      <span class="m-rest">no crowds. no yelling over the music.</span>
+      <span class="m-lead">anything can be a third space.</span>
+      <span class="m-rest">a park, a kitchen, the cafe. no cover charge.</span>
     </h2>
 
     <ul class="plans" data-reveal>
@@ -84,12 +85,15 @@ const plans: { c: Category; name: string; photo: PhotoId; going: Category[] }[] 
     text-transform: lowercase;
     margin-bottom: clamp(2.5rem, 5vw, 4rem);
   }
+  /* Balanced breaks: no one-word line ("space.") left hanging. */
   .m-lead {
     display: block;
     color: var(--ink);
+    text-wrap: balance;
   }
   .m-rest {
     display: block;
+    text-wrap: balance;
     color: color-mix(in oklab, var(--ink) 46%, var(--page-bg));
   }
 

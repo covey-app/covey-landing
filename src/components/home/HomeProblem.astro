@@ -1,6 +1,10 @@
 ---
 /*
- * The problem, told in beats. A full-bleed inverted band (ink ground in
+ * The problem, told in beats (owner, 2026-12-12: third spaces). Being
+ * around people isn't the same as meeting them: a cafe full of people, and
+ * you leave without talking to anyone. The 50 hours stay as the fact, now
+ * with no hour lit, since sitting near people counts for none of them.
+ * Cafes and bars are never the villain; being alone in them is. A full-bleed inverted band (ink ground in
  * light mode, paper in dark) pinned while you scroll through it; each beat
  * lights up in turn from --p (src/lib/motion.ts, data-progress="pin").
  * Phones and reduced motion: no pin, every beat fully visible.
@@ -16,25 +20,25 @@
     <div class="wrap problem-inner">
       <h2 id="problem-title" class="kicker problem-kicker">Why Covey exists</h2>
       <ol class="beats">
-        <li class="beat" style="--n:0">you meet someone great.</li>
-        <li class="beat" style="--n:1">you swap numbers.</li>
-        <li class="beat is-turn" style="--n:2">you never see them again.</li>
+        <li class="beat" style="--n:0">you take your laptop to a cafe.</li>
+        <li class="beat" style="--n:1">it's full of people.</li>
+        <li class="beat is-turn" style="--n:2">you leave without talking to anyone.</li>
       </ol>
 
       <div class="fact" style="--n:3">
         <div class="hours" aria-hidden="true">
-          {Array.from({ length: 50 }, (_, i) => <span class:list={["hour", i < 3 && "is-on"]} style={`--h:${i}`} />)}
+          {Array.from({ length: 50 }, (_, i) => <span class="hour" style={`--h:${i}`} />)}
         </div>
         <p class="fact-text">
           <strong>It takes 50 hours together</strong> to go from someone you
           met to a friend.<sup><a href="#ref-hall" id="ref-hall-cite" aria-label="Source">1</a></sup>
-          A night out only gets you about three.
+          Sitting near people gets you none of them.
         </p>
       </div>
 
       <p class="answer" style="--n:4">
-        meeting someone is the easy part.<br />
-        covey is for <span>every hangout after</span>.
+        being around people is easy.<br />
+        covey is for <span>actually meeting them</span>.
       </p>
       <p id="ref-hall" class="ref">
         <a href="#ref-hall-cite" aria-label="Back to the claim">1.</a>
@@ -118,16 +122,6 @@
     border-radius: 99px;
     border: 1px solid color-mix(in oklab, var(--ink-inverse) 35%, transparent);
   }
-  .hour.is-on {
-    border-color: transparent;
-    background: #f6a28f;
-  }
-  .hour.is-on:nth-child(2) {
-    background: #9cc85f;
-  }
-  .hour.is-on:nth-child(3) {
-    background: #7ca1e5;
-  }
   .fact-text {
     font-size: 1.0625rem;
     line-height: 1.6;
@@ -195,7 +189,7 @@
         opacity 0.25s linear,
         transform 0.25s linear;
     }
-    .hour:not(.is-on) {
+    .hour {
       opacity: calc(0.3 + clamp(0, calc(var(--p) * 6 - 3 - var(--h) * 0.02), 1) * 0.7);
     }
     .ref {
